@@ -2,6 +2,10 @@
 
 A Go database performance testing platform for investigating SQLite query plans, PostgreSQL row locks and connection-pool queueing. Change one decision, inspect what the engine actually did, and replay the evidence.
 
+![QueryLab recorded connection pressure experiment](docs/home.png)
+
+At the entry page, switch between one and four connections and change the arrival rate. Each strand represents one arrival from a [recorded PostgreSQL run](docs/PACED.md). The curves illustrate outcome groups. Use **Compare pools** to load both variants in the lab and run them on your machine. Open `/lab` directly for the workspace.
+
 The screenshots below show fresh SQLite and PostgreSQL runs captured from the local workbench.
 
 ## Can two buyers reserve the last unit?
@@ -38,7 +42,7 @@ go build -o querylab .
 ./querylab serve
 ```
 
-Open [port 8000](http://127.0.0.1:8000). For both labs use a PostgreSQL installation with initdb and pg_ctl available to an unprivileged local account. Supply its binary directory to start a fresh disposable cluster and [open port 8010](http://127.0.0.1:8010).
+Open [port 8000](http://127.0.0.1:8000). For the PostgreSQL labs use a PostgreSQL installation with initdb and pg_ctl available to an unprivileged local account. Supply its binary directory to start a fresh disposable cluster and [open port 8010](http://127.0.0.1:8010).
 
 ```sh
 ./querylab local --bin /usr/lib/postgresql/17/bin

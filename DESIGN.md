@@ -1,23 +1,20 @@
 # QueryLab design system
 
-QueryLab is a database workbench. Keep experiment selection, run settings and evidence in distinct regions. A stable navigation rail and settings column support repeated changes without losing the comparison. A notebook layout was considered for reading a single finished report. Its evidence-first headings and provenance cues suit History and exports, while the workbench is better for repeated configuration and execution.
+The entry page at `/` shows database pressure through one interactive recording. The lab at `/lab` keeps the measurement controls close to the evidence. Both use the same copper strand mark and typography. Shared configuration links still open the lab directly.
+
+## Composition
+
+Three browser sketches explored a copper stream, a serif notebook, and a blue request grid. The stream lets a visitor change the connection count and see late or dropped demand separate from successful responses. The grid indexed individual outcomes clearly but suggested a fixed collection of tiles. The notebook gave the headline priority over the experiment.
+
+The entry page uses a large Space Grotesk headline, a Georgia italic emphasis and one full-width scene. Navigation recedes behind the experiment. On a narrow screen the illustration moves below the primary action. The workspace uses horizontal investigation tabs, a settings column, and one continuous evidence area with ruled sections. On phones the evidence follows the controls. Keep the only primary action visible in its own context.
 
 ## Visual language
 
-| Token | Value | Role |
-| --- | --- | --- |
-| Ink | #172822 | Primary text |
-| Muted | #52665d | Secondary text, axes |
-| Paper | #f1f5f0 | Workspace background |
-| Surface | #ffffff | Evidence and controls |
-| Line | #d4dfd8 | Rules and dividers |
-| Rail | #142520 | Investigation navigation |
-| Accent | #136047 | Primary actions, focus family |
-| Baseline | #52627c | Baseline series, dashed for line charts |
-| Candidate | #087551 | Candidate series, solid for line charts |
-| Warning | #8b4516 | Cost increases, errors, and missed work where applicable |
+Use near-black #0c0d10 for the canvas, chalk #f6f3eb for primary text, #b5b4b6 for secondary text and #34353b for dividers. Copper #ff925a highlights the active control and candidate path. Blue-grey #b4c3d4 distinguishes baseline measurements. Positive and adverse changes have signed numeric labels. Use Space Grotesk for controls and IBM Plex Mono for exact values, SQL, and axes. Both font files and their licenses ship in static/fonts. Use small radii for inputs, 4 and 8 px spacing increments and section borders in place of nested cards.
 
-Use system sans-serif for the interface and system monospace for code, shortcuts, axes, and exact values. Tabular numerals align comparison tables. Use 4 and 8 px as the base spacing increments. Use thin borders and small radii. Give the output column the extra width and collapse settings above evidence on phones. Keep secondary actions quiet and keyboard focus visible. Preserve the engine label at all sizes.
+## Recording integrity
+
+The landing illustration draws one filament for each of 96 arrivals from three paired trials. The recorded outcomes determine the exit groups. Their paths, glints and apparent speed are illustrative. Only the counts and labels convey measured quantities. The six selections come from docs/paced-evidence.json. TestLandingRecording checks each outcome in sequence against this source. The recording never submits a workload. Motion pauses off screen and can be stopped by the visitor. Reduced-motion preferences select the static rendering.
 
 ## Interaction
 
@@ -36,3 +33,6 @@ Use text, line patterns, or position alongside color. Respect reduced motion. Us
 - [Grafana dashboard guidance](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/), [Datadog timeseries](https://docs.datadoghq.com/dashboards/widgets/timeseries/), and [Observable Plot interactions](https://observablehq.com/plot/features/interactions) informed chart scale, labels and point inspection.
 - [Supabase Inspect](https://supabase.com/docs/guides/observability/inspect), [Railway project basics](https://docs.railway.com/platform/the-basics), and [PostHog breakdowns](https://posthog.com/docs/product-analytics/trends/breakdowns) informed the separation of workspace context, summaries and deeper evidence.
 - [Mobbin](https://mobbin.com/), [Layers](https://layers.to/), [21st.dev](https://21st.dev/), and [StyleKit](https://www.stylekit.top/en/avoid-ai-slop) provided pattern references and constraints. QueryLab uses its own layout, assets and locally available system fonts.
+
+
+The [frontend design skill](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), [Claude Cookbook](https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics), [Impeccable](https://impeccable.style/), [Taste Skill](https://tasteskill.dev/), and [product engineering guidance](https://github.com/Trystan-SA/product-engineer-skills) informed the prototype review. The strongest visual references were [Unkey](https://www.unkey.com/) for an asymmetric technical scene and [Resend](https://resend.com/) for type contrast.
