@@ -18,6 +18,8 @@ func poolCLI(args []string, output io.Writer) error {
 	workers := flags.Int("workers", 8, "concurrent closed-loop clients")
 	capacity := flags.Int("pool-size", 4, "candidate connection limit")
 	hold := flags.Int("work-ms", 30, "server hold duration per operation")
+	rate := flags.Int("rate", 0, "scheduled arrivals per second, or 0 for closed-loop")
+	deadline := flags.Int("deadline-ms", 100, "end-to-end open-loop deadline")
 	replay := flags.String("replay", "", "previous pool report JSON")
 	if err := flags.Parse(args); err != nil {
 		return err
@@ -26,6 +28,11 @@ func poolCLI(args []string, output io.Writer) error {
 		return invalid
 	}
 	cfg := Config{Scenario: "pool", Workers: *workers, PoolSize: *capacity, WorkMS: *hold}
+	if *rate != 0 {
+		cfg.Mode = "open"
+		cfg.Rate = *rate
+		cfg.DeadlineMS = *deadline
+	}
 	var prior struct {
 		Config json.RawMessage `json:"config"`
 	}

@@ -88,11 +88,16 @@ func measurePoolOp(ctx context.Context, pool *pgxpool.Pool, workMS int, sample *
 		return errors.New("connection acquisition failed")
 	}
 	sample.Acquire = elapsedMS(start)
-	// Each SELECT runs in its own implicit PostgreSQL transaction.
-	err = conn.QueryRow(ctx, poolSQL, float64(workMS)).Scan(&sample.Checksum)
-	conn.Release()
+	err = servePoolOp(ctx, conn, workMS, sample)
 	sample.Total = elapsedMS(start)
 	sample.Service = sample.Total - sample.Acquire
+	return err
+}
+
+func servePoolOp(ctx context.Context, conn *pgxpool.Conn, workMS int, sample *poolSample) error {
+	// Each SELECT runs in its own implicit PostgreSQL transaction.
+	defer conn.Release()
+	err := conn.QueryRow(ctx, poolSQL, float64(workMS)).Scan(&sample.Checksum)
 	if err != nil {
 		return errors.New("pool operation failed")
 	}
@@ -183,7 +188,6 @@ func poolRun(ctx context.Context, c Config) (Report, error) {
 	defer cancel()
 	sizes := [2]int{1, c.PoolSize}
 	var pools [2]*pgxpool.Pool
-	var trials [2][]poolTrial
 	for i, size := range sizes {
 		pool, err := openExperimentPool(ctx, dsn, size)
 		if err != nil {
@@ -196,9 +200,19 @@ func poolRun(ctx context.Context, c Config) (Report, error) {
 	if err := pools[0].QueryRow(ctx, "SHOW server_version").Scan(&version); err != nil {
 		return nil, errors.New("pool version check failed")
 	}
+	var trials [2][]poolTrial
+	var paced [2][]pacedTrial
 	for round := range poolRounds {
 		for offset := range 2 {
 			side := (round + offset) % 2
+			if c.Mode == "open" {
+				trial, err := runPacedTrial(ctx, pools[side], c)
+				if err != nil {
+					return nil, err
+				}
+				paced[side] = append(paced[side], trial)
+				continue
+			}
 			trial, err := runPoolTrial(ctx, pools[side], c)
 			if err != nil {
 				return nil, err
@@ -208,13 +222,23 @@ func poolRun(ctx context.Context, c Config) (Report, error) {
 	}
 	var reports [2]Report
 	for i, size := range sizes {
-		report, err := summarizePool(trials[i], size, c.Workers)
+		var err error
+		if c.Mode == "open" {
+			reports[i], err = summarizePaced(paced[i], size, c)
+		} else {
+			reports[i], err = summarizePool(trials[i], size, c.Workers)
+		}
 		if err != nil {
 			return nil, err
 		}
-		reports[i] = report
 	}
-	return Report{"config": c, "postgres": version, "sql": poolSQL, "created_at": time.Now().UTC().Format(time.RFC3339Nano),
-		"rounds": poolRounds, "operations_per_worker": poolOperations, "verified": true, "checksum": poolChecksum,
-		"baseline": reports[0], "candidate": reports[1]}, nil
+	report := Report{"config": c, "postgres": version, "sql": poolSQL, "created_at": time.Now().UTC().Format(time.RFC3339Nano),
+		"rounds": poolRounds, "verified": true, "checksum": poolChecksum,
+		"baseline": reports[0], "candidate": reports[1]}
+	if c.Mode == "open" {
+		report["arrivals_per_trial"] = pacedArrivals
+	} else {
+		report["operations_per_worker"] = poolOperations
+	}
+	return report, nil
 }

@@ -153,3 +153,30 @@ func TestHTTPAssets(t *testing.T) {
 		t.Fatal("unexpected route exposed")
 	}
 }
+
+func TestHTTPPacedConfiguration(t *testing.T) {
+	t.Setenv("QUERYLAB_DSN", "test-secret")
+	valid := `{"scenario":"pool","workers":8,"pool_size":4,"work_ms":30,"mode":"open","rate":100,"deadline_ms":50}`
+	calls := 0
+	handler := routes(func(_ context.Context, cfg Config) (Report, error) {
+		calls++
+		if cfg.Mode != "open" || cfg.Rate != 100 || cfg.DeadlineMS != 50 {
+			t.Fatalf("incorrect paced configuration: %+v", cfg)
+		}
+		return Report{}, nil
+	})
+	for _, input := range []string{
+		strings.Replace(valid, "100", "100000", 1),
+		strings.Replace(valid, "50", "null", 1),
+		strings.Replace(valid, `"mode":"open"`, `"mode":"closed"`, 1),
+		strings.Replace(valid, `"rate":100,`, "", 1),
+		strings.Replace(valid, `"rate":100,`, `"rate":100,"rate":100,`, 1),
+	} {
+		if w := requestRun(t.Context(), handler, input, "application/json"); w.Code != 400 {
+			t.Fatalf("invalid paced configuration reached engine: %s", input)
+		}
+	}
+	if w := requestRun(t.Context(), handler, valid, "application/json"); w.Code != 200 || calls != 1 {
+		t.Fatalf("expected one paced execution, got %d calls and HTTP %d", calls, w.Code)
+	}
+}
