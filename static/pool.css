@@ -28,3 +28,8 @@
   nav button { padding:8px 5px; font-size:13px }
   #pool-trials td[colspan] { white-space:normal }
 }
+.outcome-bar { display: flex; height: 12px; border-radius: 4px; overflow: hidden; margin: .6rem 0; }
+.outcome-bar .on_time { background: #147861; }
+.outcome-bar .late { background: #c47a19; }
+.outcome-bar .expired { background: #a43741; }
+.outcome-bar .dropped { background: #576581; }
