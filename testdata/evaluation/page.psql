@@ -1,0 +1,10 @@
+BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
+WITH a AS (SELECT id, priority FROM (SELECT id, priority FROM ql_tickets WHERE account_id = 1 ORDER BY priority DESC, id LIMIT 12) page),
+     b AS (SELECT id, priority FROM (SELECT id, priority FROM ql_tickets WHERE account_id = 1 ORDER BY priority DESC, id LIMIT 12) page)
+SELECT (SELECT array_agg(id ORDER BY id) FROM a) = (SELECT array_agg(id ORDER BY id) FROM b) AS same_ids,
+       (SELECT array_agg(id ORDER BY priority DESC, id) FROM a) = (SELECT array_agg(id ORDER BY id DESC) FROM b) AS same_page;
+EXPLAIN (ANALYZE, BUFFERS, TIMING OFF)
+SELECT id, priority FROM (SELECT id, priority FROM ql_tickets WHERE account_id = 1 ORDER BY priority DESC, id LIMIT 12) page ORDER BY priority DESC, id;
+EXPLAIN (ANALYZE, BUFFERS, TIMING OFF)
+SELECT id, priority FROM (SELECT id, priority FROM ql_tickets WHERE account_id = 1 ORDER BY priority DESC, id LIMIT 12) page ORDER BY id DESC;
+ROLLBACK;

@@ -1,0 +1,357 @@
+{
+  "cases": [
+    {
+      "name": "April 1",
+      "answer": {
+        "rows": 1,
+        "sha256": "15cdd28c8cccf5f9527a5c06bf4aeb109fcdb73051568d2cb6470d50c1edf176"
+      },
+      "baseline": {
+        "client_ms": [
+          0.2707,
+          0.1682,
+          0.1792,
+          0.1903
+        ],
+        "explain": [
+          {
+            "Plan": {
+              "Node Type": "Aggregate",
+              "Strategy": "Plain",
+              "Partial Mode": "Simple",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 52.95,
+              "Total Cost": 52.96,
+              "Plan Rows": 1,
+              "Plan Width": 8,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 4,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "ql_tickets_account_opened",
+                  "Relation Name": "ql_tickets",
+                  "Alias": "ql_tickets",
+                  "Startup Cost": 0.29,
+                  "Total Cost": 52.93,
+                  "Plan Rows": 10,
+                  "Plan Width": 0,
+                  "Actual Rows": 167,
+                  "Actual Loops": 1,
+                  "Index Cond": "(account_id = 1)",
+                  "Rows Removed by Index Recheck": 0,
+                  "Filter": "((opened_at)::date = '2024-04-01'::date)",
+                  "Rows Removed by Filter": 1833,
+                  "Heap Fetches": 0,
+                  "Shared Hit Blocks": 4,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.03,
+            "Triggers": [],
+            "Execution Time": 0.097
+          }
+        ]
+      },
+      "candidate": {
+        "client_ms": [
+          0.1517,
+          0.1106,
+          0.1801,
+          0.1047
+        ],
+        "explain": [
+          {
+            "Plan": {
+              "Node Type": "Aggregate",
+              "Strategy": "Plain",
+              "Partial Mode": "Simple",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 6.74,
+              "Total Cost": 6.75,
+              "Plan Rows": 1,
+              "Plan Width": 8,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 3,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "ql_tickets_account_opened",
+                  "Relation Name": "ql_tickets",
+                  "Alias": "ql_tickets",
+                  "Startup Cost": 0.29,
+                  "Total Cost": 6.5,
+                  "Plan Rows": 98,
+                  "Plan Width": 0,
+                  "Actual Rows": 167,
+                  "Actual Loops": 1,
+                  "Index Cond": "((account_id = 1) AND (opened_at >= '2024-04-01'::date) AND (opened_at < '2024-04-02 00:00:00'::timestamp without time zone))",
+                  "Rows Removed by Index Recheck": 0,
+                  "Heap Fetches": 0,
+                  "Shared Hit Blocks": 3,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.043,
+            "Triggers": [],
+            "Execution Time": 0.026
+          }
+        ]
+      }
+    },
+    {
+      "name": "April 2",
+      "answer": {
+        "rows": 1,
+        "sha256": "8e97ce7954ef67f00236cc5a0c080ae1ac733f9b05467943611b8ae395614ff4"
+      },
+      "baseline": {
+        "client_ms": [
+          0.1598,
+          0.1552,
+          0.1625,
+          0.1594
+        ],
+        "explain": [
+          {
+            "Plan": {
+              "Node Type": "Aggregate",
+              "Strategy": "Plain",
+              "Partial Mode": "Simple",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 52.95,
+              "Total Cost": 52.96,
+              "Plan Rows": 1,
+              "Plan Width": 8,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 4,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "ql_tickets_account_opened",
+                  "Relation Name": "ql_tickets",
+                  "Alias": "ql_tickets",
+                  "Startup Cost": 0.29,
+                  "Total Cost": 52.93,
+                  "Plan Rows": 10,
+                  "Plan Width": 0,
+                  "Actual Rows": 84,
+                  "Actual Loops": 1,
+                  "Index Cond": "(account_id = 1)",
+                  "Rows Removed by Index Recheck": 0,
+                  "Filter": "((opened_at)::date = '2024-04-02'::date)",
+                  "Rows Removed by Filter": 1916,
+                  "Heap Fetches": 0,
+                  "Shared Hit Blocks": 4,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.04,
+            "Triggers": [],
+            "Execution Time": 0.096
+          }
+        ]
+      },
+      "candidate": {
+        "client_ms": [
+          0.0932,
+          0.0882,
+          0.089,
+          0.1584
+        ],
+        "explain": [
+          {
+            "Plan": {
+              "Node Type": "Aggregate",
+              "Strategy": "Plain",
+              "Partial Mode": "Simple",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 6.76,
+              "Total Cost": 6.77,
+              "Plan Rows": 1,
+              "Plan Width": 8,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 3,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Index Only Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "ql_tickets_account_opened",
+                  "Relation Name": "ql_tickets",
+                  "Alias": "ql_tickets",
+                  "Startup Cost": 0.29,
+                  "Total Cost": 6.52,
+                  "Plan Rows": 99,
+                  "Plan Width": 0,
+                  "Actual Rows": 84,
+                  "Actual Loops": 1,
+                  "Index Cond": "((account_id = 1) AND (opened_at >= '2024-04-02'::date) AND (opened_at < '2024-04-03 00:00:00'::timestamp without time zone))",
+                  "Rows Removed by Index Recheck": 0,
+                  "Heap Fetches": 0,
+                  "Shared Hit Blocks": 3,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.037,
+            "Triggers": [],
+            "Execution Time": 0.017
+          }
+        ]
+      }
+    }
+  ],
+  "format": "querylab-investigation-v2",
+  "hypothesis": "Compare these support inbox daily counts for the supplied parameters.",
+  "manifest_sha256": "2c13d82c9a1003a47258bd0cf6f618a747c9e66042a9e7c354aa5e44c53ec08e",
+  "result_order": "ordered",
+  "runtime": {
+    "server_version": "16.2",
+    "work_mem": "4MB",
+    "search_path": "stabilized",
+    "jit": "on",
+    "max_parallel_workers_per_gather": "2"
+  }
+}

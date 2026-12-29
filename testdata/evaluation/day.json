@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "hypothesis": "Compare these support inbox daily counts for the supplied parameters.",
+  "baseline": "SELECT count(*) AS tickets FROM ql_tickets WHERE account_id = $1::int AND opened_at::date = $2::date",
+  "candidate": "SELECT count(*) AS tickets FROM ql_tickets WHERE account_id = $1::int AND opened_at >= $2::date AND opened_at < $2::date + interval '1 day'",
+  "cases": [{"name":"April 1","args":["1","2024-04-01"]},{"name":"April 2","args":["1","2024-04-02"]}]
+}

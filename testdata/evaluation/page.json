@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "hypothesis": "Compare these support inbox pages. The first row is the highest priority ticket. Within a priority, smaller IDs come first.",
+  "baseline": "SELECT id, priority FROM (SELECT id, priority FROM ql_tickets WHERE account_id = $1::int ORDER BY priority DESC, id LIMIT 12) page ORDER BY priority DESC, id",
+  "candidate": "SELECT id, priority FROM (SELECT id, priority FROM ql_tickets WHERE account_id = $1::int ORDER BY priority DESC, id LIMIT 12) page ORDER BY id DESC",
+  "cases": [{"name":"account 1","args":["1"]}]
+}
