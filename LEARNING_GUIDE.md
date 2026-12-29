@@ -191,3 +191,15 @@ Read [pool.go](pool.go) and [the experiment protocol](docs/POOL.md). A client go
 2. Export both reports. Find the slowest checkout, then compare that operation's service time with the other samples. Recompute nearest-rank p95 at the sample count in the report. Explain why checkout p95 plus service p95 can differ from total p95.
 3. Run the inventory transaction lab. Compare the blocked UPDATE with a pool checkout. Sketch how tracing or a database activity view would distinguish the two in your own service.
 4. For interview practice, explain why a connection pool needs a maximum, how cancellation avoids leaking leases, why an arrival-rate benchmark can expose overload missed by a closed-loop test, and what metrics would justify changing your production pool size.
+
+## Scheduled demand and deadline accounting
+
+Start with [pool_paced.go](pool_paced.go) and [the paced protocol](docs/PACED.md). The scheduler alone writes schedule offsets, then hands each accepted sample to a single goroutine. The collector reads samples after those goroutines exit. Explain how the bounded channel limits admission and how a default select case changes the behaviour when every slot is occupied. Trace the absolute deadline from scheduled time to a checkout context with the remaining budget.
+
+1. Draw 100 ms of arrivals at 200/s with one connection and a 30 ms service hold. Mark what blocks, expires and drops with four versus eight in-flight slots.
+2. Compare on-time fraction and completed p95 in two exports. Explain how discarding slow requests can improve reported latency as fewer people receive a successful response.
+3. Import a teammate's JSON and share a settings URL. Explain the distinction between replayable inputs, locally verified outputs and a reproducible wall-clock measurement.
+
+## Covering indexes and PostgreSQL row versions
+
+Trace [hot.go](hot.go) from the Go context to pgx session ownership, then inspect where the transaction reads volatile statistics and checks the fixture. Explain why pooling statements across different sessions would break this experiment. Compare the nested SELECT plans and explain why a covering index still might need heap visits. Predict how fillfactor 100 would change the HOT count in the narrow-index control, then test that prediction locally in a scratch checkout. [Experiment and evidence](docs/HOT.md)

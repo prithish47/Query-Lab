@@ -18,6 +18,13 @@ Compare three index strategies across recent orders, pending work and revenue ag
 
 The Pools lab holds the database operation and client count fixed while changing how many connections Go can lease. Compare checkout, service and total latency, then replay the report with the CLI. Use the Transaction lab to contrast that with a wait inside PostgreSQL. [Protocol and commands](docs/POOL.md)
 
+## Repeat an investigation
+
+Share a settings link to let someone reproduce the configuration without starting work on page load. Share an exported JSON report to let them inspect historical evidence in History, then replay it locally. Imported reports carry a provenance label.
+
+- [Scheduled overload](docs/PACED.md) shows why completed-request latency can hide rejected demand.
+- [PostgreSQL HOT](docs/HOT.md) compares a covering index's read plan against its update and storage costs.
+
 ## Run
 
 Use the Go version in [go.mod](go.mod). The executable embeds its browser assets and SQLite. The index lab works offline after the build.

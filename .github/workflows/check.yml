@@ -22,9 +22,16 @@ jobs:
         with:
           go-version-file: go.mod
       - run: go vet ./...
+      - name: Create a restricted experiment role
+        run: |
+          docker exec -i "${{ job.services.postgres.id }}" psql -v ON_ERROR_STOP=1 -U postgres -d lab <<'SQL'
+          CREATE ROLE experiment LOGIN PASSWORD 'ephemeral-ci-only' CONNECTION LIMIT 5;
+          CREATE SCHEMA experiments AUTHORIZATION experiment;
+          ALTER ROLE experiment SET search_path TO experiments;
+          SQL
       - run: go test -race -count=1 -v ./...
         env:
-          QUERYLAB_DSN: postgres://postgres:ephemeral-ci-only@127.0.0.1:5432/lab?sslmode=disable
+          QUERYLAB_DSN: postgres://experiment:ephemeral-ci-only@127.0.0.1:5432/lab?sslmode=disable
       - run: go run . bench --compare docs/feed-reference.json
       - run: node --check static/app.js
       - run: node --check static/inventory.js
