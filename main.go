@@ -172,6 +172,8 @@ func command(args []string) error {
 	switch args[0] {
 	case "local":
 		return local(args[1:])
+	case "hot":
+		return hotCLI(args[1:], os.Stdout)
 	case "pool":
 		return poolCLI(args[1:], os.Stdout)
 	case "bench", "study":
@@ -207,7 +209,7 @@ func command(args []string) error {
 			return server.Shutdown(ctx)
 		}
 	default:
-		return errors.New("expected serve, local, bench, study or pool")
+		return errors.New("expected serve, local, bench, study, pool or hot")
 	}
 }
 
