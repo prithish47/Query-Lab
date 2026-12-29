@@ -10,13 +10,13 @@ function updateDemand() {
     "Choose a whole number from 1 to " + stock + ".");
 }
 
-async function checkPostgres() {
+async function checkPostgres(target) {
   try {
     const state = await (await fetch("/health", {signal: AbortSignal.timeout(3000)})).json();
-    text("availability", state.postgres ? "Run the experiment to inspect both sessions." :
+    text(target, state.postgres ? "Run the experiment to collect PostgreSQL measurements." :
       "PostgreSQL is offline. Configure QUERYLAB_DSN for a dedicated lab database and restart QueryLab. See the README for setup.");
   } catch {
-    text("availability", "Unable to check the database configuration. Run to retry.");
+    text(target, "Unable to check the database configuration. Run to retry.");
   }
 }
 

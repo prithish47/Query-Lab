@@ -7,7 +7,9 @@
   <link rel="icon" href="/static/icon.svg">
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="/static/inventory.css">
+  <link rel="stylesheet" href="/static/pool.css">
   <script defer src="/static/inventory.js"></script>
+  <script defer src="/static/pool.js"></script>
   <script defer src="/static/app.js"></script>
 </head>
 <body>
@@ -19,6 +21,7 @@
     <nav aria-label="Investigations">
       <button id="indexes" aria-pressed="true">Indexes</button>
       <button id="transactions" aria-pressed="false">Transactions</button>
+      <button id="pools" aria-pressed="false">Pools</button>
     </nav>
     <span id="engine">SQLite</span>
     <button id="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v6l4 2"/></svg>History <span id="total">0</span></button>
@@ -29,6 +32,25 @@
       <button id="export" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v5h16v-5"/></svg>Export JSON</button>
     </div>
     <div class="workspace">
+      <form id="pool" class="panel" hidden>
+        <div class="line"><h2>Connection pool</h2><button type="reset" class="link">Reset</button></div>
+        <input name="scenario" type="hidden" value="pool">
+        <fieldset><legend>Concurrent workers</legend><div class="switch">
+          <label><input type="radio" name="workers" value="4"><span>4</span></label>
+          <label><input type="radio" name="workers" value="8" checked><span>8</span></label>
+        </div></fieldset>
+        <fieldset><legend>Candidate connections</legend><div class="switch">
+          <label><input type="radio" name="pool_size" value="2"><span>2</span></label>
+          <label><input type="radio" name="pool_size" value="4" checked><span>4</span></label>
+        </div></fieldset>
+        <p>The baseline shares one connection among all workers.</p>
+        <fieldset><legend>Delay per query</legend><div class="switch">
+          <label><input type="radio" name="work_ms" value="10" checked><span>10 ms</span></label>
+          <label><input type="radio" name="work_ms" value="30"><span>30 ms</span></label>
+        </div></fieldset>
+        <p>PostgreSQL holds each connection during a controlled sleep and a small aggregate query.</p>
+        <button id="run-pool">Run experiment <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>
+      </form>
       <form id="inventory" class="panel" hidden>
         <div class="line"><h2>Inventory race</h2><button type="reset" class="link">Reset</button></div>
         <input name="scenario" type="hidden" value="inventory">
@@ -74,6 +96,51 @@
       </form>
       <div class="output">
         <div id="notice" role="status"></div>
+        <section id="intro" class="panel">
+          <h2>Would you keep this index?</h2>
+          <p>Run the experiment to compare two copies of the same orders database. QueryLab verifies that both return identical rows before comparing speed.</p>
+          <div class="plans">
+            <div><h3>Baseline</h3><strong>Primary key only</strong><p>The table starts with its order ID key and no secondary index.</p></div>
+            <div><h3>Candidate</h3><strong id="intro-strategy"></strong><p id="intro-prompt"></p></div>
+          </div>
+          <h3>Try changing one assumption</h3>
+          <p>Choose Tenant only and start at 10% tenant share. Repeat at 90%. Compare the full-scan steps and sort operations, then check whether the index still saves time.</p>
+        </section>
+        <section id="pool-lab" hidden>
+          <div id="pool-preview" class="panel">
+            <h2>Where does a request spend its time?</h2>
+            <p>Compare a single shared PostgreSQL connection with a larger pool. Each worker waits for its previous query to finish before requesting another connection.</p>
+            <div class="plans">
+              <div><h3>Acquisition</h3><strong>Wait for a connection</strong><p>When all connections are busy, another worker must wait for one to return.</p></div>
+              <div><h3>Service</h3><strong>Use the connection</strong><p>Time includes the database round trip and returning the connection to the pool.</p></div>
+            </div>
+            <p id="pool-availability" role="status"></p>
+          </div>
+          <div hidden id="pool-results">
+            <div class="panel overview">
+              <div class="line"><h2>Pool throughput</h2><span class="success" id="pool-verified"></span></div>
+              <p id="pool-setup"></p>
+              <div id="pool-rates"></div>
+              <p id="pool-conclusion"></p>
+            </div>
+            <div class="panel evidence">
+              <h2>Latency distribution</h2>
+              <p>Each column is one operation, sorted by total duration within its pool. Both plots share a vertical scale.</p>
+              <div class="legend"><span>Acquisition</span><span>Service</span></div>
+              <div id="pool-chart"></div>
+              <div class="table-wrap"><table>
+                <thead><tr><th>Phase</th><th>Pool</th><th>p50</th><th>p95</th><th>Max</th></tr></thead>
+                <tbody id="pool-metrics"></tbody>
+              </table></div>
+              <p id="pool-limits"></p>
+            </div>
+            <div class="panel evidence">
+              <h2>Workload &amp; samples</h2><pre id="pool-sql"></pre>
+              <p id="pool-method"></p>
+              <details><summary>Trial throughput and raw latencies</summary><div id="pool-trials"></div></details>
+            </div>
+          </div>
+        </section>
         <section id="race" hidden>
           <div id="preview" class="panel">
             <h2>Can two buyers reserve the last unit?</h2>

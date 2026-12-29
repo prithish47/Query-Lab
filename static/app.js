@@ -3,6 +3,12 @@
 const byId = id => document.getElementById(id);
 const indexes = byId("controls");
 const inventory = byId("inventory");
+const pool = byId("pool");
+const labs = new Map([
+  [indexes, {nav: "indexes", title: "Index lab", subtitle: byId("subtitle").textContent, render: showIndexes}],
+  [inventory, {nav: "transactions", title: "Transaction lab", subtitle: "Investigate concurrent writes, row locks and lost updates.", render: showInventory}],
+  [pool, {nav: "pools", title: "Pool lab", subtitle: "Measure how connection limits affect throughput and time spent waiting.", render: showPool}]
+]);
 let controls = indexes;
 let busy = false;
 const latest = new Map();
@@ -23,6 +29,7 @@ let persistent = true;
 try {
   const stored = JSON.parse(localStorage.getItem(historyKey) || "[]");
   if (Array.isArray(stored)) runs = stored.filter(run =>
+    run?.config?.scenario === "pool" ? run.verified && run.baseline?.trials && run.candidate?.trials :
     run?.config?.scenario === "inventory" ? run.baseline?.events && run.candidate?.events :
     run?.protocol === 1 && Object.hasOwn(scenarios, run.config?.scenario) &&
     Object.hasOwn(strategies, run.config?.strategy)).slice(0, 20);
@@ -42,6 +49,8 @@ const element = (tag, value) => {
 function describe() {
   text("description", scenarios[byId("scenario").value][1]);
   text("strategy-note", strategies[byId("strategy").value][1]);
+  text("intro-strategy", strategies[byId("strategy").value][0]);
+  text("intro-prompt", strategies[byId("strategy").value][1] + " Check its effect on reads, inserts and storage.");
 }
 
 function drawChart(first, second) {
@@ -114,13 +123,13 @@ byId("mix").oninput = estimate;
 function show(run) {
   current = run;
   latest.set(controls, run);
-  if (controls === inventory) showInventory(run);
-  else showIndexes(run);
+  labs.get(controls).render(run);
   byId("export").disabled = false;
   text("notice", "");
 }
 
 function showIndexes(run) {
+  byId("intro").hidden = true;
   const {config, baseline: a, candidate: b} = run;
   text("engine", "SQLite " + run.sqlite);
   text("name", scenarios[config.scenario][0] + " · " + strategies[config.strategy][0]);
@@ -161,14 +170,15 @@ async function execute() {
   if (busy) return;
   busy = true;
   const config = Object.fromEntries(new FormData(controls));
-  const pg = controls === inventory;
-  const numeric = pg ? ["stock", "quantity", "hold_ms"] : ["rows", "seed", "skew"];
-  for (const key of numeric) config[key] = Number(config[key]);
-  const inputs = [...controls.elements, byId("history"), byId("export"), byId("indexes"), byId("transactions")];
+  for (const key of Object.keys(config)) {
+    if (key !== "scenario" && key !== "strategy") config[key] = Number(config[key]);
+  }
+  const inputs = [...controls.elements, byId("history"), byId("export"), ...document.querySelectorAll("nav button")];
   inputs.forEach(node => node.disabled = true);
   byId("notice").className = "";
-  text("notice", pg ? "Running both write strategies in concurrent PostgreSQL sessions…" :
-    "Generating " + number(config.rows) + " orders and running paired trials…");
+  if (controls === pool) text("notice", "Warming both pools and measuring three paired trials…");
+  else if (controls === inventory) text("notice", "Running both write strategies in concurrent PostgreSQL sessions…");
+  else text("notice", "Generating " + number(config.rows) + " orders and running paired trials…");
   try {
     const response = await fetch("/api/run", {
       method: "POST", headers: {"Content-Type": "application/json"},
@@ -202,28 +212,35 @@ function openHistory() {
   byId("entries").replaceChildren(...runs.map(run => {
     const item = document.createElement("article");
     const c = run.config;
+    const form = c.scenario === "inventory" ? inventory : c.scenario === "pool" ? pool : indexes;
     const actions = document.createElement("div");
     actions.className = "line";
     for (const label of ["View", "Replay"]) {
       const button = element("button", label);
       button.onclick = () => {
-        const pg = c.scenario === "inventory";
-        selectLab(pg);
-        const keys = pg ? ["stock", "quantity", "hold_ms"] : ["scenario", "strategy", "rows", "skew", "seed"];
-        for (const key of keys) {
+        selectLab(form);
+        for (const key of new FormData(form).keys()) {
           controls.elements.namedItem(key).value = String(c[key]);
         }
-        if (pg) updateDemand();
-        else describe();
+        if (form === inventory) updateDemand();
+        if (form === indexes) describe();
         drawer.close();
         if (label === "View") show(run);
         else controls.requestSubmit();
       };
       actions.append(button);
     }
-    const pg = c.scenario === "inventory";
-    const name = pg ? "PostgreSQL · Inventory race" : scenarios[c.scenario][0] + " · " + strategies[c.strategy][0];
-    const settings = pg ? inventorySettings(c) : [number(c.rows) + " rows", c.skew + "%", "Seed " + c.seed];
+    let name, settings;
+    if (form === pool) {
+      name = "PostgreSQL · Connection pool";
+      settings = poolSettings(c);
+    } else if (form === inventory) {
+      name = "PostgreSQL · Inventory race";
+      settings = inventorySettings(c);
+    } else {
+      name = scenarios[c.scenario][0] + " · " + strategies[c.strategy][0];
+      settings = [number(c.rows) + " rows", c.skew + "%", "Seed " + c.seed];
+    }
     item.append(element("strong", name),
       element("p", [...settings, new Date(run.created_at).toLocaleString()].join(" · ")), actions);
     return item;
@@ -241,30 +258,30 @@ byId("export").onclick = () => {
 };
 byId("history").onclick = openHistory;
 byId("close").onclick = () => byId("drawer").close();
-function selectLab(pg) {
+function selectLab(form) {
   if (busy) return;
-  controls = pg ? inventory : indexes;
+  controls = form;
   current = latest.get(controls);
-  indexes.hidden = pg;
-  inventory.hidden = !pg;
-  byId("race").hidden = !pg;
-  byId("report").hidden = pg || !current;
-  byId("transactions").setAttribute("aria-pressed", String(pg));
-  byId("indexes").setAttribute("aria-pressed", String(!pg));
+  for (const [item, lab] of labs) {
+    item.hidden = item !== controls;
+    byId(lab.nav).setAttribute("aria-pressed", String(item === controls));
+  }
+  byId("race").hidden = form !== inventory;
+  byId("pool-lab").hidden = form !== pool;
+  byId("report").hidden = form !== indexes || !current;
+  byId("intro").hidden = form !== indexes || !!current;
   byId("export").disabled = !current;
-  const title = pg ? "Transaction lab" : "Index lab";
+  const {title, subtitle} = labs.get(form);
   document.title = title + " · QueryLab";
   document.querySelector("h1").textContent = title;
-  text("subtitle", pg ? "Investigate concurrent writes, row locks and lost updates." :
-    "Measure how one index changes read speed, write cost and storage.");
+  text("subtitle", subtitle);
   text("notice", "");
-  text("engine", pg ? "PostgreSQL" : "SQLite");
+  text("engine", form === indexes ? "SQLite" : "PostgreSQL");
   if (current) show(current);
-  else if (pg) checkPostgres();
+  else if (form !== indexes) checkPostgres(form === pool ? "pool-availability" : "availability");
 }
-byId("transactions").onclick = () => selectLab(true);
-byId("indexes").onclick = () => selectLab(false);
-for (const form of [indexes, inventory]) {
+for (const [form, lab] of labs) {
+  byId(lab.nav).onclick = () => selectLab(form);
   form.onsubmit = event => {
     event.preventDefault();
     execute();
@@ -277,4 +294,3 @@ inventory.oninput = updateDemand;
 updateDemand();
 text("total", runs.length);
 describe();
-controls.requestSubmit();
