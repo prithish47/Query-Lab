@@ -4,9 +4,21 @@ Your first investigation is a decision. A merchant wants the 50 most recent orde
 
 Before running anything, write down your prediction, the evidence that would change it and one measurement the lab cannot provide. Keep those notes. At the end, explain the decision using a query plan, matched results, raw durations and a cost calculation.
 
-## 1. Follow one request
+## 1. Learn Go by tracing a real request
 
-Start the server as described in the README. Open the browser’s Network panel, run the experiment and inspect the request and response. Alternatively, send this PowerShell request to the local server.
+From the module root, run these commands in PowerShell. Stop the server with Ctrl+C when you finish the browser exercises. Run the larger studies sequentially so they do not compete for CPU.
+
+```powershell
+go test ./...
+go run . bench --scenario feed --rows 10000 --strategy compound
+go run . serve
+```
+
+Go builds files in `package main` into an executable. The dot selects the package in your current directory. Passing just one file would omit functions defined by its neighbors. `go test` adds files ending in `_test.go` and runs functions named Test… with a testing handle. For fresh execution, add `-count=1`. A skipped database test leaves that integration unverified.
+
+Start at [config.go](config.go). A struct groups fields of known types. Capitalized fields are exported so the JSON library can access them. A tag such as `json:"hold_ms,omitempty"` chooses the external name and skips a zero value during encoding. Go initializes missing integer fields to zero. To distinguish omitted keys from malformed requests, `readConfig` counts keys, decodes into pointers and removes each key after seeing it. Try tracing a duplicate seed. Then find the business rules in `validate`. The response uses `Report`, a map from strings to values of potentially different types. This accommodates two engines, but a typo in a map key can survive compilation. The regression reader uses typed structs for fields it depends on.
+
+**Follow the wire.** Open the browser Network panel and inspect POST `/api/run`. Alternatively, send this request to the local server.
 
 ```powershell
 $settings = @{
@@ -24,11 +36,18 @@ $report.candidate.plan
 $report.candidate.reads_ms
 ```
 
-Read [app.py](app.py) from the bottom up. Waitress listens for HTTP, parses it and invokes the Bottle application through WSGI, a Python interface between servers and web applications. Bottle chooses a handler by HTTP method and path. The run uses POST because it consumes a finite compute budget. A page refresh or link preview should not submit work.
+Change `rows` to the string `"50000"`, then try an extra `sql` field. Predict the responses. Why must the server enforce limits even if the form only offers valid choices? Trace the status and response body back to the HTTP handler. Explain why an allowed experiment still costs resources. Locate admission control and cancellation. Outline a test that blocks one request with a channel while another asks to run. Use a timeout so a failing test cannot hang. Discuss what happens to a process-local quota when two replicas serve traffic.
 
-Trace `benchmark()` with a pencil. It checks the media type and size, decodes JSON, validates the settings and tries to acquire a lock. Only the holder can inspect the rolling start history and run the engine. The returned Python dictionary becomes JSON. The `finally` block releases the lock even if execution fails.
+**Go reading drill.** In [engine.go](engine.go), highlight every `if err != nil` in `sqliteRun`. Go functions can return both data and an error. A short declaration with `:=` introduces variables in the current scope. A nested declaration can shadow an outer name. Mark which resources have been acquired before each error. `defer` schedules cleanup in reverse order at function return, including early returns. Explain why statements should close before their connections. A context carries a deadline or cancellation signal. Code must respond to it. Find both `ctx.Err()` and `SetInterrupt(ctx)` and describe the work each can interrupt.
 
-**Try a failure.** Change `rows` to the string `"50000"` and repeat the request. Predict the HTTP status first. Then inspect `validate()` in [engine.py](engine.py). Why check exact types? Python treats `True == 1` as true. Without the type check, a Boolean seed could pass membership in an integer range. Unknown keys also fail, so adding a `sql` field cannot introduce a new workload.
+### Follow the service boundary
+
+In [main.go](main.go), `routes` accepts a function value. The server passes the real executor. A test can inject a function that fails or waits. The embedded assets travel in the same executable as the HTTP server. Rebuild after editing the frontend.
+
+1. Trace `lab.run` from media type through the 4,096-byte limit and JSON parser. Map 415, 413 and 400 to these checks. Missing PostgreSQL configuration produces 503 for inventory. A configured DSN in `/health` indicates configuration only. Prove connectivity with a live test.
+2. `admit` holds a mutex while checking and changing shared state. The active flag gives an immediate 409 to competing experiments. A rolling minute permits 30 starts before 429. Failed admitted work still consumed budget. In a unit test, pass a chosen timestamp into `admit` exactly one minute after the oldest start. Why is a simulated clock preferable to sleeping?
+3. The executor gets a 25-second request context. HTTP SQLite experiments run in a child process with a small environment. `GOMAXPROCS=1` limits parallel Go execution. `GOMEMLIMIT` guides garbage collection and cannot enforce an operating-system memory ceiling. PostgreSQL runs in-process to unwind transactions and reclaim tables on cancellation. Explain why one isolation strategy cannot satisfy every failure mode.
+4. Compare HTTP `elapsed_ms` with the read samples. Process startup, generation, index construction, diagnostics and write trials contribute to the former. The CLI calls the engine directly. Decide which measurement matters to a user waiting for a report and which matters to a developer choosing an index.
 
 ## 2. Read the table before reading the plan
 
@@ -52,7 +71,7 @@ Imagine orders 11, 12 and 13 share a creation time. With two slots left, descend
 
 Think of a B-tree as a sorted structure stored in pages. Internal pages route searches. Leaf pages hold entries. Narrow keys fit more entries per page, so a wider key may require more pages. A secondary index lets SQLite locate matching entries and then look up the corresponding table rows. A covering index contains all values needed by this particular query, allowing SQLite to skip those table lookups.
 
-In `index_sql()`, a fixed mapping turns a strategy into reviewed column names. `?` binds data values, while the column names and sort directions must be chosen when SQL is constructed. Never concatenate caller-controlled identifiers here.
+In `sqliteRun`, a fixed mapping turns a strategy into reviewed column names. `?` binds data values, while the column names and sort directions must be chosen when SQL is constructed. Never concatenate caller-controlled identifiers here.
 
 | Feed strategy | Reason to try it | Evidence to check |
 | --- | --- | --- |
@@ -61,13 +80,13 @@ In `index_sql()`, a fixed mapping turns a strategy into reviewed column names. `
 | Compound | Equal tenant keys are adjacent, ordered by descending creation time and id. | Look for the sort disappearing and work falling as the query stops early. |
 | Covering | Add cents and customer to answer the query directly from the index. | Look for covering access, then check incremental size and write costs. |
 
-Read `diagnostics()` alongside the plan. `SCAN` can walk a table or an index. `SEARCH` indicates a constrained lookup. `USE TEMP B-TREE` reveals extra work for operations such as ordering or grouping. Plan text describes a chosen approach. It provides no elapsed time, and its exact wording can change across SQLite releases. [SQLite query planning](https://www.sqlite.org/queryplanner.html) · [EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html)
+Read `profileSQLite` alongside the plan. `SCAN` can walk a table or an index. `SEARCH` indicates a constrained lookup. `USE TEMP B-TREE` reveals extra work for operations such as ordering or grouping. Plan text describes a chosen approach. It provides no elapsed time, and its exact wording can change across SQLite releases. [SQLite query planning](https://www.sqlite.org/queryplanner.html) · [EXPLAIN QUERY PLAN](https://www.sqlite.org/eqp.html)
 
 **Exercise.** Repeat the three candidate strategies with every other setting fixed. Draw the sorted index entries for five example orders. Underline the contiguous range for tenant 1. For each strategy, mark where you must visit the table to finish the query.
 
 ## 4. Change the workload, then revisit your explanation
 
-**Queue.** Read `QUERIES["queue"]`. The oldest 50 pending orders must be returned first. A key beginning with tenant and status lets the engine narrow both equality predicates before walking creation times. If status came after created, pending rows would be interspersed with other statuses. The generator chooses pending about 12% of the time. At 10,000 rows and 10% tenant share, estimate 120 eligible rows on average. Count and expectation can differ.
+**Queue.** Read `workloads["queue"]`. The oldest 50 pending orders must be returned first. A key beginning with tenant and status lets the engine narrow both equality predicates before walking creation times. If status came after created, pending rows would be interspersed with other statuses. The generator chooses pending about 12% of the time. At 10,000 rows and 10% tenant share, estimate 120 eligible rows on average. Count and expectation can differ.
 
 **Revenue.** Read the aggregate carefully. It sums integer cents by status for all matching orders, including refunds as a separate group. It does not compute net revenue. An index ordered by tenant and status can deliver adjacent groups. Adding cents can save table visits. Every matching amount still contributes, even if the output has just three rows.
 
@@ -75,33 +94,32 @@ Read `diagnostics()` alongside the plan. `SCAN` can walk a table or an index. `S
 
 **Exercise.** Use the revenue query with tenant-only and covering strategies at 10% and 90% skew. Repeat sequentially at two row counts. Predict whether the number of matching rows or the number of output groups better explains work. Check the actual plan before crediting a particular index. `ANALYZE` gathers statistics, but the planner’s knowledge of a hot tenant can depend on the SQLite build. [SQLite ANALYZE](https://sqlite.org/lang_analyze.html)
 
-## 5. Audit the experiment itself
+## 5. Audit the measurement protocol
 
-Walk through `run()` in [engine.py](engine.py) and draw two columns, baseline and candidate. Mark when the databases are identical and when they first differ.
+Draw two columns for baseline and candidate. Trace `sqliteRun` and identify exactly where their states first differ.
 
-1. A local random generator seeded from the configuration produces rows in chunks. The first database commits, then `backup()` clones it. Both sides see the same data. A seed alone would give weaker assurance if each side used different generator logic.
-2. The candidate builds its index. The build timer covers the DDL. Both sides run `ANALYZE`. Automatic query-time indexes are disabled to control the comparison, which can differ from default SQLite behavior.
-3. The baseline supplies an ordered reference result. The candidate must match. A digest lets you compare outputs across runs. Direct equality protects the comparison, while a digest only summarizes the selected result. A matching digest says nothing about unselected rows. Both sides could also share an incorrect SQL definition. Test business semantics separately with a tiny fixture whose answer you know.
-4. Diagnostic executions warm the databases. The progress handler counts callbacks approximately every 100 SQLite virtual machine instructions. Multiplying by 100 gives a coarse work estimate. A very short query can register zero. An instruction can perform varying amounts of work. The callback runs outside the timed samples.
-5. Eight rounds alternate which side runs first. `measure()` uses a high-resolution clock and divides nanoseconds by one million. Read timings include execution, fetching and Python row conversion. They exclude HTTP, data generation and the equality assertion. Alternation balances some ordering effects. It cannot control CPU frequency, background processes or noisy neighbors.
-6. For each write round both sides get the same 200 new rows. `write_batch()` starts a transaction, times insertion and rolls it back so later rounds start from the same logical data. The transaction groups changes that can be committed together or undone together. This measures index maintenance during inserts. A durable commit, disk sync, lock contention and recovery remain separate questions.
-7. `page_count × page_size` estimates logical database bytes after setup, including metadata and statistics. The difference approximates extra database footprint. It excludes the Python heap, transient sort allocations and other process memory. Context managers close both connections even when a comparison fails.
+1. [fixture.go](fixture.go) reproduces the earlier Python generator for integer seeds. The generator's pointer receiver lets each call advance the same state. `below` rejects values outside the desired range. Try mapping three random bits to five outcomes by taking a remainder and count how often each result occurs. Then discard 5, 6 and 7. Explain why the second method is uniform and why changing a draw can alter later records.
+2. `setupPair` inserts the generated rows in a transaction, commits and copies the database through a temporary in-process virtual filesystem. Both measured connections use private in-memory SQLite databases. Automatic indexes are disabled, and temporary work uses memory. The candidate receives one additional index. Its build time covers the DDL. Both sides run ANALYZE. This isolates the index choice under a specific configuration.
+3. A prepared statement compiles SQL for reuse. `fetchRows` steps through the results, converts each row to Go values and resets the statement. A warm execution supplies the ordered reference. Each measured read is compared after the timer stops. `reflect.DeepEqual` checks actual values including order and duplicates. The fixture digest summarizes all starting rows. The result digest summarizes only the selected rows. Neither can tell you whether both sides share a wrong query. Create a tiny fixture with a known answer and a tie at the limit.
+4. `profileSQLite` reads the statement counters after the initial execution. VM steps count SQLite bytecode operations. Full-scan steps track scan advances. The sort counter counts operations, so one sort can still involve thousands of rows. None measures CPU cycles. Inspect these beside the plan. Older reports estimated instructions by counting periodic callbacks. Mixing old and new counts could create a false regression. [SQLite statement counters](https://www.sqlite.org/c3ref/c_stmtstatus_counter.html)
+5. Eight rounds alternate execution order using `(round + offset) % 2`. Time includes stepping, fetching, Go conversion and reset. It excludes setup, statement preparation, result comparison and HTTP. A warm in-memory read says little about disk misses. Alternation helps with ordering effects but cannot remove CPU frequency changes, garbage collection or competing processes.
+6. `rolledBackInsert` times 200 inserts between BEGIN and ROLLBACK. The change count checks that the batch completed. A separate warmup precedes eight timed batches per side. Rollback restores logical contents. Cache state may persist. Durable commit, disk sync and competing writers remain separate questions.
+7. `page_count × page_size` measures allocated logical database bytes including metadata and statistics. The difference approximates the index's space cost. Process memory also includes Go objects, temporary sorting and the snapshot used during setup.
 
-**Practice without the web layer.** From the project root, run this in the Python interpreter. Recalculate the reported ratio, then inspect the distribution of paired differences.
+**Slice exercise.** A slice describes part of a backing array. `batch := orders[first:first+insertCount]` shares memory with `orders`. Draw which IDs are adjusted for each round. Why does this leave the starting fixture intact? Now inspect `trialMedian`. Removing `slices.Clone` before sorting would silently destroy chronological sample order. Write a test that verifies the input still has its original order.
 
-```python
-from statistics import median
-import engine
+Recompute the read result independently.
 
-report = engine.run(dict(engine.DEFAULT))
-left = report["baseline"]["reads_ms"]
-right = report["candidate"]["reads_ms"]
-print(median(left) / median(right), report["speedup"])
-print([round(a - b, 5) for a, b in zip(left, right)])
-print(report["candidate"]["bytes"] - report["baseline"]["bytes"])
+```powershell
+$r = go run . bench --rows 10000 | ConvertFrom-Json
+$a = $r.baseline.reads_ms | Sort-Object
+$b = $r.candidate.reads_ms | Sort-Object
+($a[3] + $a[4]) / ($b[3] + $b[4])
+$r.speedup
+$r.candidate.bytes - $r.baseline.bytes
 ```
 
-The median of eight sorted durations averages the fourth and fifth. The ratio of medians can differ from the median of paired ratios. A ratio below one indicates a slower candidate. Eight warm samples cannot establish a reliable p99 or guarantee a production improvement. Repeat across seeds and independent runs, keep all observations and record the machine, software versions, protocol and source revision.
+The median of eight sorted durations averages the fourth and fifth. The factors of two cancel in the ratio. A result below one means the candidate took longer. Compare the ratio of medians with the median of eight **paired** ratios using the original arrays. Why might they differ? Eight samples cannot establish a reliable p99. Record the host, build, settings and source revision before repeating.
 
 ## 6. Decide whether to keep an index
 
@@ -115,36 +133,41 @@ For positive R, the read count needed to recover build and write costs is approx
 
 **Decision exercise.** Use your measured times for 1,000 reads and 20,000 inserted orders. Convert orders to batches first. Compare compound and covering strategies, then reduce the read count by a factor of ten. Explain which strategy you favor under each workload. State the maximum extra bytes you would accept. If the difference is smaller than the variation across runs, report the decision as uncertain.
 
-## 7. Defend the public service
+## 7. Turn a surprising result into a regression test
 
-Four HTTP threads can share a process. A nonblocking lock admits one experiment, leaving capacity for lightweight requests. The rolling deque evicts starts at least 60 seconds old and admits up to 30 starts in that window. A failed admitted run still consumed resources. A single user can exhaust this shared budget. Multiple processes would each have independent locks and histories.
-
-| HTTP status | What to find in the code |
-| --- | --- |
-| 400, 413, 415 | Invalid settings, body size or media type |
-| 409 | Another experiment holds the lock |
-| 429 | Global window full, with a Retry-After response header |
-| 503 | The cooperative time budget expired |
-| 500 | Unexpected failure, with details kept in server logs |
-
-The deadline uses a monotonic clock so adjusting the system date cannot extend the run. Locate each call to `check()`. A long SQLite operation can run past the deadline until the next check. The diagnostic progress callback counts work and returns zero to continue. A stronger hard deadline would require an independently supervised worker that can be stopped and reaped. Review [operations](docs/OPERATIONS.md) for host boundaries.
-
-**Failure exercises.** Run `engine.run(dict(engine.DEFAULT), timeout=0)` locally and locate the first failing check. In a test, stub the engine to raise an exception, send a valid request, restore the stub and prove that the next request can acquire the slot. For contention, block a stub with a threading event and issue a second request. Use a bounded wait and release the event in cleanup. This tests coordination without saturating your CPU.
-
-## 8. Build a regression check
-
-Export a feed report to `feed.json` and open [bench.py](bench.py). The command reads the configuration, applies an optional strategy change, reruns the experiment locally and compares the output fingerprint. A nonzero exit tells automation to stop. In PowerShell, inspect `$LASTEXITCODE` after each command.
+Read [bench.go](bench.go) alongside [bench_test.go](bench_test.go). Run the following from PowerShell with fresh filenames. Check `$LASTEXITCODE` immediately after each command. The zero budget and last comparison deliberately exercise failure paths.
 
 ```powershell
-python bench.py --replay feed.json --strategy covering
-python bench.py --replay feed.json --strategy tenant --max-steps 0
+go run . bench --rows 10000 | Set-Content -Encoding utf8 feed.json
+go run . bench --replay feed.json --strategy covering
+go run . bench --replay feed.json --max-steps 0
+go run . bench --record feed-reference.json --rows 10000 --strategy compound
+go run . bench --compare feed-reference.json
+go run . bench --compare feed-reference.json --strategy tenant
 ```
 
-The first command should preserve results. The second deliberately sets a near-impossible budget for the tenant-only strategy. Inspect the printed candidate VM work and error to distinguish a cost regression from an output change. Choose a real threshold only after establishing an expected range on a fixed engine version. The replay uses the current source and SQLite library, so compare protocol, SQL and versions yourself before attributing differences.
+Replay checks the result and, when present, fixture fingerprint. A legacy protocol 1 export can lack a fixture digest. Record creates a new reference at seeds 42, 123 and 987 and refuses to overwrite an existing file. Compare requires compatible SQLite source and compile options, protocol, schema, fixture, output, warmups and ordered seeds. The candidate may spend up to `old + max(200, old / 10)` VM steps per seed using integer division. All three must pass. Calculate the limits for 300 and 50,000 steps. Explain why a small reference gets proportionally more slack and why three deterministic seeds do not establish a statistical confidence interval.
 
-In [test_lab.py](test_lab.py), follow `test_matrix` as it groups fingerprints across strategies. Then read `test_mismatch`. Querying schema metadata deliberately exposes the extra index and exercises the rejection path. The endpoint tests call Bottle through a synthetic WSGI environment. They can verify the application’s responses without a socket, leaving proxy limits, TLS and network concurrency for integration checks.
+Find `Steps *int` in `measuredPath`. A nil pointer distinguishes missing evidence from a supplied numeric value. `json.RawMessage` retains the original JSON for later inspection. Functions accept an `io.Writer`, an interface implemented by files and memory buffers. Follow `TestBenchmarkReferenceControls` to see how a test captures output without spawning another executable. Explain why the duplicate seed fails.
 
-**Exercise.** Draft a test that exercises the rolling window boundary by patching the clock in `app`. Seed 30 entries, check rejection just before expiry and admission exactly at expiry. Stub the benchmark to return a small dictionary. Explain why sleeping for 60 seconds makes the test slower and less predictable.
+**Study.** Run `go run . study --scenario revenue --rows 10000 > revenue.jsonl`. Standard output carries one JSON report per line. The summary goes to standard error. Count the 27 combinations from three skews, three strategies and three seeds. Compare the speedup range, median write ratio and extra space. Pick one case where the cheapest read has an unattractive write cost. Calibrate a separate wall-time gate with repeated unchanged builds on comparable hardware before using timings to block releases.
+
+## 8. Diagnose a real concurrency bug
+
+Read [the two-buyer schedule](docs/CONCURRENCY.md) and [pg_lab.go](pg_lab.go). Use a dedicated lab database configured through `QUERYLAB_DSN` as described in the project setup. Run `go test -count=1 -v -run Inventory .`. Check which tests actually ran. The cancellation test needs a third connection for observation.
+
+A transaction groups changes into a unit that commits or rolls back. PostgreSQL's multiversion concurrency control lets readers observe committed row versions while another transaction works. Under READ COMMITTED, a plain SELECT sees a statement snapshot. It does not reserve inventory. Both buyers can read 5 and decide to take 3. A writes 2. B waits for A to commit, then writes the same precomputed 2. The stock check passes even though six units were promised. The invariant is **remaining stock plus committed quantities equals initial stock**, with nonnegative remaining stock.
+
+The candidate computes the subtraction in the UPDATE and includes a sufficient-stock predicate. After waiting, PostgreSQL rechecks that predicate against the new row version. An empty RETURNING result becomes `pgx.ErrNoRows`. B can commit without inserting a reservation. Try 20 units and two buyers taking 4 each. Explain how the stale strategy can still fail without overselling.
+
+**Trace the Go coordination.**
+
+- Each pgx connection owns one transaction. A goroutine runs B's write while A checks actual backend blocking. A sleep alone would give weak evidence. Find where the requested hold begins and what the reported wait includes.
+- A mutex protects timestamp capture and append to the shared event slice. Closing the done channel signals completion. A receive observing closure makes the worker's earlier writes visible. Explain why reading its error before synchronization could race.
+- Canceling the context asks B to stop. Deferred cleanup joins B before rolling back its transaction. Dropping the tables uses a separate bounded context because the original may already be canceled. Trace the test in [pg_lab_test.go](pg_lab_test.go) that cancels during a confirmed block and compares table names before and after.
+- The plan comes from a separate rollback transaction. EXPLAIN ANALYZE executes the update. Locate actual rows and buffer hits in the JSON. Explain why this plan cannot measure time spent blocked in the two-buyer schedule.
+
+**Advanced exercise.** Sketch SELECT FOR UPDATE as an alternative. Which read blocks? Redesign the schedule so the observer can still make progress. Then design retries for a serialization failure. Include a unique business request identifier to prevent double reservation if an acknowledgement is lost. Explain why a network timeout after commit differs from an explicit rollback.
 
 ## 9. Interview rehearsal
 
@@ -153,7 +176,7 @@ Close the editor. Answer each question aloud, then locate the exact evidence in 
 1. **Why can a selective index lose?** Discuss table lookups, ordering, observed selectivity and the chosen plan. Explain why a low output count alone is weak evidence.
 2. **Which columns make the feed index covering?** Reconstruct the SELECT list and explain why the explicit descending id also matters for ties.
 3. **What does equal output prove?** Distinguish equivalence for one dataset from correctness for every legal input. Propose a fixture with a tie exactly at the limit.
-4. **Why could fewer VM instructions take longer?** Discuss instruction costs, cache locality, timer noise and Python conversion. Identify a measurement that could discriminate between two explanations.
+4. **Why could fewer VM instructions take longer?** Discuss instruction costs, cache locality, timer noise and Go row conversion. Identify a measurement that could discriminate between two explanations.
 5. **How would you build a CI regression gate?** Pin engine and generator versions, compare the same seeds and host class, reject changed results first, calibrate noise with repeated unchanged runs and require a meaningful absolute and relative regression across repetitions.
 6. **What changes for PostgreSQL?** Identify server communication, planner statistics, MVCC visibility, buffer management, write-ahead logging and concurrent sessions as new variables. Design a fresh experiment before transferring any timing claim.
 7. **What breaks when adding a second replica?** Explain the duplicated quota and benchmark slot. Sketch a bounded queue with admission control, job deadlines, crash recovery and isolated workers. Explain when the overhead becomes worthwhile.
