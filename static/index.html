@@ -6,6 +6,8 @@
   <title>Index lab · QueryLab</title>
   <link rel="icon" href="/static/icon.svg">
   <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/inventory.css">
+  <script defer src="/static/inventory.js"></script>
   <script defer src="/static/app.js"></script>
 </head>
 <body>
@@ -14,15 +16,37 @@
       <path fill="#2649e8" d="M0 0H36V36H0Z" />
       <path fill="none" stroke="white" stroke-width="3" d="M8 12L18 7L28 12L18 17Z M8 18L18 23L28 18 M8 24L18 29L23 26 M24 24L29 29"/>
     </svg>QueryLab</div>
+    <nav aria-label="Investigations">
+      <button id="indexes" aria-pressed="true">Indexes</button>
+      <button id="transactions" aria-pressed="false">Transactions</button>
+    </nav>
     <span id="engine">SQLite</span>
     <button id="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v6l4 2"/></svg>History <span id="total">0</span></button>
   </div></header>
   <main class="wrap">
     <div class="line title">
-      <div><h1>Index lab</h1><p>Measure how one index changes read speed, write cost and storage.</p></div>
+      <div><h1>Index lab</h1><p id="subtitle">Measure how one index changes read speed, write cost and storage.</p></div>
       <button id="export" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v5h16v-5"/></svg>Export JSON</button>
     </div>
     <div class="workspace">
+      <form id="inventory" class="panel" hidden>
+        <div class="line"><h2>Inventory race</h2><button type="reset" class="link">Reset</button></div>
+        <input name="scenario" type="hidden" value="inventory">
+        <label for="stock">Starting stock</label>
+        <select id="stock" name="stock">
+          <option value="1">1 unit</option><option value="5">5 units</option><option value="20">20 units</option>
+        </select>
+        <label for="quantity">Units per reservation</label>
+        <input id="quantity" name="quantity" type="number" value="1" min="1" max="1" required>
+        <p id="demand"></p>
+        <fieldset><legend>Lock hold after blocking</legend><div class="switch">
+          <label><input type="radio" name="hold_ms" value="50"><span>50 ms</span></label>
+          <label><input type="radio" name="hold_ms" value="200" checked><span>200 ms</span></label>
+          <label><input type="radio" name="hold_ms" value="500"><span>500 ms</span></label>
+        </div></fieldset>
+        <p>Session A keeps the row locked while session B attempts its update.</p>
+        <button id="run-inventory">Run experiment <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>
+      </form>
       <form id="controls" class="panel">
         <div class="line"><h2>Experiment</h2><button type="reset" class="link">Reset</button></div>
         <label for="scenario">Workload</label>
@@ -50,6 +74,36 @@
       </form>
       <div class="output">
         <div id="notice" role="status"></div>
+        <section id="race" hidden>
+          <div id="preview" class="panel">
+            <h2>Can two buyers reserve the last unit?</h2>
+            <p>Both sessions read the same stock before either updates it. Compare two ways of writing the new balance under PostgreSQL Read Committed.</p>
+            <div class="plans">
+              <div><h3>Stale write</h3><pre>SET stock = :saved_balance</pre><p>Calculate the balance from an earlier read, then write that number.</p></div>
+              <div><h3>Atomic decrement</h3><pre>SET stock = stock - :qty
+WHERE stock &gt;= :qty</pre><p>Let PostgreSQL check the current balance as it updates the row.</p></div>
+            </div>
+            <p id="availability" role="status"></p>
+          </div>
+          <div id="findings" hidden>
+            <div class="panel overview">
+              <h2>Reservation outcomes</h2>
+              <p id="race-setup"></p>
+              <div class="outcomes" id="outcomes"></div>
+              <p id="conclusion"></p>
+            </div>
+            <div class="panel evidence">
+              <h2>Session timeline</h2>
+              <p>Elapsed time from each trial’s start. Dots mark recorded events. The striped interval spans B’s UPDATE request through its response, including lock wait and client overhead.</p>
+              <div id="timelines"></div>
+            </div>
+            <div class="panel evidence">
+              <h2>UPDATE execution plans</h2>
+              <p>EXPLAIN ANALYZE with buffers, collected separately in a rolled-back transaction. Operator times include children and exclude the staged contention.</p>
+              <div id="operators"></div>
+            </div>
+          </div>
+        </section>
         <section id="report" hidden>
           <div class="panel overview">
             <div class="line"><h2 id="name"></h2><span class="success">✓ Results match</span></div>
@@ -86,7 +140,8 @@
             <details><summary>Raw timings &amp; verification</summary>
               <div class="table-wrap"><table><thead><tr><th>Trial</th><th>Read A</th><th>Read B</th><th>Write A</th><th>Write B</th></tr></thead>
                 <tbody id="raw"></tbody></table></div>
-              <p>All timings in milliseconds. A is the baseline and B is the candidate. Each write trial inserts 200 rows and rolls back. VM steps are estimates from SQLite progress callbacks.</p>
+              <p>All timings in milliseconds. A is the baseline and B is the candidate. Each write trial inserts 200 rows and rolls back.</p>
+              <p id="counter-method"></p>
               <p id="verification"></p>
             </details>
           </div>

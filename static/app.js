@@ -1,7 +1,11 @@
 "use strict";
 
 const byId = id => document.getElementById(id);
-const controls = byId("controls");
+const indexes = byId("controls");
+const inventory = byId("inventory");
+let controls = indexes;
+let busy = false;
+const latest = new Map();
 const scenarios = {
   feed: ["Recent orders", "Fetch the 50 newest orders for tenant 1."],
   queue: ["Pending queue", "Find the 50 oldest pending orders for tenant 1."],
@@ -19,6 +23,7 @@ let persistent = true;
 try {
   const stored = JSON.parse(localStorage.getItem(historyKey) || "[]");
   if (Array.isArray(stored)) runs = stored.filter(run =>
+    run?.config?.scenario === "inventory" ? run.baseline?.events && run.candidate?.events :
     run?.protocol === 1 && Object.hasOwn(scenarios, run.config?.scenario) &&
     Object.hasOwn(strategies, run.config?.strategy)).slice(0, 20);
 } catch {
@@ -107,6 +112,15 @@ function estimate() {
 byId("mix").oninput = estimate;
 
 function show(run) {
+  current = run;
+  latest.set(controls, run);
+  if (controls === inventory) showInventory(run);
+  else showIndexes(run);
+  byId("export").disabled = false;
+  text("notice", "");
+}
+
+function showIndexes(run) {
   const {config, baseline: a, candidate: b} = run;
   text("engine", "SQLite " + run.sqlite);
   text("name", scenarios[config.scenario][0] + " · " + strategies[config.strategy][0]);
@@ -115,11 +129,20 @@ function show(run) {
   text("ratio", Number(run.speedup.toPrecision(3)) + "×");
   text("comparison", ms(a.median_ms) + " → " + ms(b.median_ms) + " median");
   drawChart(a.reads_ms, b.reads_ms);
+  const counters = Number.isInteger(a.fullscan_steps) && Number.isInteger(b.fullscan_steps);
+  const work = counters ? [
+    metric("VM steps", a.vm_steps, b.vm_steps, number),
+    metric("Full-scan steps", a.fullscan_steps, b.fullscan_steps, number),
+    metric("Sort operations", a.sort_ops, b.sort_ops, number)
+  ] : [metric("Est. VM steps", a.vm_steps, b.vm_steps, value => value ? number(value) : "<100")];
+  text("counter-method", counters ?
+    "SQLite statement counters cover one untimed execution per strategy. Full-scan steps count advances during table scans. Sorts count operations, regardless of size." :
+    "This earlier report estimates VM steps from SQLite progress callbacks.");
   byId("metrics").replaceChildren(
     metric("Median read", a.median_ms, b.median_ms, ms),
     metric("200 inserts", a.write_ms, b.write_ms, ms),
     metric("Database size", a.bytes, b.bytes, size),
-    metric("Est. VM steps", a.vm_steps, b.vm_steps, value => value ? number(value) : "<100")
+    ...work
   );
   text("cost", "Index build took " + ms(b.build_ms) + ". Timings show medians of eight warm in-memory trials. Inserts exclude commit and rollback.");
   text("sql", run.sql);
@@ -130,20 +153,22 @@ function show(run) {
   byId("raw").replaceChildren(...a.reads_ms.map((value, i) => row(i + 1,
     value, b.reads_ms[i], a.writes_ms[i], b.writes_ms[i])));
   text("verification", run.count + " matching rows · SHA-256 " + run.digest);
-  current = run;
   estimate();
   byId("report").hidden = false;
-  byId("export").disabled = false;
-  text("notice", "");
 }
 
 async function execute() {
+  if (busy) return;
+  busy = true;
   const config = Object.fromEntries(new FormData(controls));
-  for (const key of ["rows", "seed", "skew"]) config[key] = Number(config[key]);
-  const inputs = [...controls.elements, byId("history"), byId("export")];
+  const pg = controls === inventory;
+  const numeric = pg ? ["stock", "quantity", "hold_ms"] : ["rows", "seed", "skew"];
+  for (const key of numeric) config[key] = Number(config[key]);
+  const inputs = [...controls.elements, byId("history"), byId("export"), byId("indexes"), byId("transactions")];
   inputs.forEach(node => node.disabled = true);
   byId("notice").className = "";
-  text("notice", "Generating " + number(config.rows) + " orders and running paired trials…");
+  text("notice", pg ? "Running both write strategies in concurrent PostgreSQL sessions…" :
+    "Generating " + number(config.rows) + " orders and running paired trials…");
   try {
     const response = await fetch("/api/run", {
       method: "POST", headers: {"Content-Type": "application/json"},
@@ -164,6 +189,7 @@ async function execute() {
     byId("notice").className = "error";
     text("notice", error.message + (current ? " Previous results shown." : " Try again."));
   } finally {
+    busy = false;
     inputs.forEach(node => node.disabled = false);
     byId("export").disabled = !current;
   }
@@ -181,19 +207,25 @@ function openHistory() {
     for (const label of ["View", "Replay"]) {
       const button = element("button", label);
       button.onclick = () => {
-        for (const key of ["scenario", "strategy", "rows", "skew", "seed"]) {
+        const pg = c.scenario === "inventory";
+        selectLab(pg);
+        const keys = pg ? ["stock", "quantity", "hold_ms"] : ["scenario", "strategy", "rows", "skew", "seed"];
+        for (const key of keys) {
           controls.elements.namedItem(key).value = String(c[key]);
         }
-        describe();
+        if (pg) updateDemand();
+        else describe();
         drawer.close();
         if (label === "View") show(run);
         else controls.requestSubmit();
       };
       actions.append(button);
     }
-    item.append(element("strong", scenarios[c.scenario][0] + " · " + strategies[c.strategy][0]),
-      element("p", [number(c.rows) + " rows", c.skew + "%", "Seed " + c.seed,
-        new Date(run.created_at).toLocaleString()].join(" · ")), actions);
+    const pg = c.scenario === "inventory";
+    const name = pg ? "PostgreSQL · Inventory race" : scenarios[c.scenario][0] + " · " + strategies[c.strategy][0];
+    const settings = pg ? inventorySettings(c) : [number(c.rows) + " rows", c.skew + "%", "Seed " + c.seed];
+    item.append(element("strong", name),
+      element("p", [...settings, new Date(run.created_at).toLocaleString()].join(" · ")), actions);
     return item;
   }));
   drawer.showModal();
@@ -202,18 +234,47 @@ function openHistory() {
 byId("export").onclick = () => {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([JSON.stringify(current, null, 2)], {type: "application/json"}));
-  link.download = "querylab-" + current.config.scenario + "-" + current.config.seed + ".json";
+  const suffix = current.config.seed ?? Date.parse(current.created_at);
+  link.download = "querylab-" + current.config.scenario + "-" + suffix + ".json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
 byId("history").onclick = openHistory;
 byId("close").onclick = () => byId("drawer").close();
-controls.onsubmit = event => {
-  event.preventDefault();
-  execute();
-};
-controls.onreset = () => queueMicrotask(describe);
-controls.onchange = describe;
+function selectLab(pg) {
+  if (busy) return;
+  controls = pg ? inventory : indexes;
+  current = latest.get(controls);
+  indexes.hidden = pg;
+  inventory.hidden = !pg;
+  byId("race").hidden = !pg;
+  byId("report").hidden = pg || !current;
+  byId("transactions").setAttribute("aria-pressed", String(pg));
+  byId("indexes").setAttribute("aria-pressed", String(!pg));
+  byId("export").disabled = !current;
+  const title = pg ? "Transaction lab" : "Index lab";
+  document.title = title + " · QueryLab";
+  document.querySelector("h1").textContent = title;
+  text("subtitle", pg ? "Investigate concurrent writes, row locks and lost updates." :
+    "Measure how one index changes read speed, write cost and storage.");
+  text("notice", "");
+  text("engine", pg ? "PostgreSQL" : "SQLite");
+  if (current) show(current);
+  else if (pg) checkPostgres();
+}
+byId("transactions").onclick = () => selectLab(true);
+byId("indexes").onclick = () => selectLab(false);
+for (const form of [indexes, inventory]) {
+  form.onsubmit = event => {
+    event.preventDefault();
+    execute();
+  };
+}
+indexes.onreset = () => queueMicrotask(describe);
+indexes.onchange = describe;
+inventory.onreset = () => queueMicrotask(updateDemand);
+inventory.oninput = updateDemand;
+updateDemand();
 text("total", runs.length);
 describe();
 controls.requestSubmit();
