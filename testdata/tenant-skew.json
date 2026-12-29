@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "hypothesis": "Removing arithmetic from the tenant predicate reduces page work for rare tenants, with less benefit for the dominant tenant.",
+  "baseline": "SELECT count(*), sum(length(payload)) FROM ql_events WHERE tenant + 0 = $1::integer",
+  "candidate": "SELECT count(*), sum(length(payload)) FROM ql_events WHERE tenant = $1::integer",
+  "cases": [
+    {"name": "rare", "args": ["2"]},
+    {"name": "dominant", "args": ["1"]}
+  ]
+}
