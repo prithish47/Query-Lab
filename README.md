@@ -2,21 +2,25 @@
 
 A Go database performance testing platform for investigating SQLite query plans, PostgreSQL row locks and connection-pool queueing. Change one decision, inspect what the engine actually did, and replay the evidence.
 
+The screenshots below show fresh SQLite and PostgreSQL runs captured from the local workbench.
+
 ## Can two buyers reserve the last unit?
 
 Both buyers read stock 1. The first buyer writes and holds a row lock. The second buyer tries to write while the first transaction is open. QueryLab checks the blocker inside PostgreSQL, records both timelines and reconciles committed reservations with the stock balance. Compare stale application arithmetic with an atomic, conditional UPDATE under Read Committed.
 
-![Recorded PostgreSQL experiment](docs/transactions.png)
+![Transaction workbench with measured reservation outcomes and session timelines](docs/transactions.png)
 
 ## Which index earns its keep?
 
 Compare three index strategies across recent orders, pending work and revenue aggregation. Change tenant share from 10% to 90%. Predict whether a tenant-only index can still pay for itself. Inspect eight alternating pairs, native SQLite VM work, sort and full-scan counters, build cost and insert overhead. Adjust the read/write mix to estimate payback.
 
-![Measured index comparison](docs/lab.png)
+![Index workbench with paired SQLite read trials and write and storage costs](docs/lab.png)
 
 ## Where is the request waiting?
 
 The Pools lab holds the database operation and client count fixed while changing how many connections Go can lease. Compare checkout, service and total latency, then replay the report with the CLI. Use the Transaction lab to contrast that with a wait inside PostgreSQL. [Protocol and commands](docs/POOL.md)
+
+![Paced PostgreSQL pool investigation with exact deadline and drop outcomes](docs/pools.png)
 
 ## Repeat an investigation
 
@@ -77,3 +81,5 @@ The web API accepts a fixed experiment vocabulary. Measurements cover synthetic 
 ## Investigate your own PostgreSQL query
 
 Run a local, correctness-checked comparison of two SQL statements on a disposable database. Use parameter cases to test when a rewrite helps and see the raw timings and actual execution plans. Start with the [tenant-skew investigation](docs/INVESTIGATE.md).
+
+See [DESIGN.md](DESIGN.md) for the workbench layout, visualization conventions and accessibility guidance.
