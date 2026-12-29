@@ -1,9 +1,14 @@
-FROM python:3.13-slim
-WORKDIR /lab
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY app.py engine.py ./
+FROM golang:1.27-bookworm AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY *.go ./
 COPY static ./static
-USER 10001:10001
+RUN CGO_ENABLED=0 go build -mod=readonly -trimpath -o /querylab .
+
+FROM gcr.io/distroless/static-debian12:nonroot
+COPY --from=build /querylab /querylab
+USER 65532:65532
 EXPOSE 8000
-CMD ["python","-B","app.py","--host","0.0.0.0"]
+ENTRYPOINT ["/querylab"]
+CMD ["serve","--addr","0.0.0.0:8000"]

@@ -1,6 +1,6 @@
 *
-!requirements.txt
-!app.py
-!engine.py
+!go.mod
+!go.sum
+!*.go
 !static
 !static/**

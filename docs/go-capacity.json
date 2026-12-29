@@ -1,0 +1,137 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "results": [
+    {
+      "config": {
+        "scenario": "inventory",
+        "stock": 1,
+        "quantity": 1,
+        "hold_ms": 500
+      },
+      "trial": 1,
+      "samples": 20,
+      "ms": 1126,
+      "version": "16.2",
+      "app_peak_mib": 16.33,
+      "pg_peak_mib": 71.92
+    },
+    {
+      "config": {
+        "scenario": "inventory",
+        "stock": 1,
+        "quantity": 1,
+        "hold_ms": 500
+      },
+      "trial": 2,
+      "samples": 18,
+      "ms": 1134,
+      "version": "16.2",
+      "app_peak_mib": 16.96,
+      "pg_peak_mib": 71.94
+    },
+    {
+      "config": {
+        "scenario": "inventory",
+        "stock": 1,
+        "quantity": 1,
+        "hold_ms": 500
+      },
+      "trial": 3,
+      "samples": 19,
+      "ms": 1150,
+      "version": "16.2",
+      "app_peak_mib": 17.04,
+      "pg_peak_mib": 72.01
+    },
+    {
+      "config": {
+        "scenario": "feed",
+        "rows": 200000,
+        "skew": 90,
+        "seed": 42,
+        "strategy": "covering"
+      },
+      "trial": 1,
+      "samples": 25,
+      "ms": 1514,
+      "version": "3.55.0",
+      "app_peak_mib": 78.28,
+      "pg_peak_mib": 47.55
+    },
+    {
+      "config": {
+        "scenario": "feed",
+        "rows": 200000,
+        "skew": 90,
+        "seed": 42,
+        "strategy": "covering"
+      },
+      "trial": 2,
+      "samples": 22,
+      "ms": 1341,
+      "version": "3.55.0",
+      "app_peak_mib": 78.21,
+      "pg_peak_mib": 47.55
+    },
+    {
+      "config": {
+        "scenario": "feed",
+        "rows": 200000,
+        "skew": 90,
+        "seed": 42,
+        "strategy": "covering"
+      },
+      "trial": 3,
+      "samples": 25,
+      "ms": 1505,
+      "version": "3.55.0",
+      "app_peak_mib": 78.7,
+      "pg_peak_mib": 47.55
+    },
+    {
+      "config": {
+        "scenario": "revenue",
+        "rows": 200000,
+        "skew": 90,
+        "seed": 42,
+        "strategy": "covering"
+      },
+      "trial": 1,
+      "samples": 37,
+      "ms": 2298,
+      "version": "3.55.0",
+      "app_peak_mib": 79.56,
+      "pg_peak_mib": 47.56
+    },
+    {
+      "config": {
+        "scenario": "revenue",
+        "rows": 200000,
+        "skew": 90,
+        "seed": 42,
+        "strategy": "covering"
+      },
+      "trial": 2,
+      "samples": 37,
+      "ms": 2255,
+      "version": "3.55.0",
+      "app_peak_mib": 77.85,
+      "pg_peak_mib": 47.56
+    },
+    {
+      "config": {
+        "scenario": "revenue",
+        "rows": 200000,
+        "skew": 90,
+        "seed": 42,
+        "strategy": "covering"
+      },
+      "trial": 3,
+      "samples": 36,
+      "ms": 2255,
+      "version": "3.55.0",
+      "app_peak_mib": 79.06,
+      "pg_peak_mib": 47.56
+    }
+  ]
+}
