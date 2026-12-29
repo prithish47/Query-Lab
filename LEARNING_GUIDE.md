@@ -203,3 +203,13 @@ Start with [pool_paced.go](pool_paced.go) and [the paced protocol](docs/PACED.md
 ## Covering indexes and PostgreSQL row versions
 
 Trace [hot.go](hot.go) from the Go context to pgx session ownership, then inspect where the transaction reads volatile statistics and checks the fixture. Explain why pooling statements across different sessions would break this experiment. Compare the nested SELECT plans and explain why a covering index still might need heap visits. Predict how fillfactor 100 would change the HOT count in the narrow-index control, then test that prediction locally in a scratch checkout. [Experiment and evidence](docs/HOT.md)
+
+## Go walkthrough: comparing two PostgreSQL queries
+
+Start at investigateCLI in investigate.go. The flag parser opens a bounded, versioned manifest, while an environment variable supplies the database connection. Follow the signal-aware context through pgx.Connect, BeginTx, Query and QueryRow. The same deadline reaches each database call. Rollback and connection close use bounded cleanup independently of cancellation. One connection is deliberate because both variants need the same database snapshot, and concurrent execution would introduce contention into the comparison.
+
+In measureQuery, RawValues belong to the current row. The code hashes them before advancing the cursor. Length prefixes keep values unambiguous, a special prefix distinguishes NULL, and column type IDs separate otherwise identical text from different types. Sorting the fixed-size row digests makes the result insensitive to order while retaining duplicates. The stopwatch ends before sorting, and the separate EXPLAIN run measures plan work without contributing a client timing sample.
+
+Exercise: reproduce the tenant-skew case, then change the candidate to count one extra row. Find where the runner withholds the report. Try reversing result order and explain why that comparison can pass. Compare rare and dominant tenant plans using their root shared buffers and scan nodes. Write down how you would preserve ordered API semantics in an extended manifest.
+
+Interview practice: What does repeatable read hold constant, and what can still change between trials? When can pgx expose a server error only after rows are consumed or closed? Why does a read-only transaction fail as a public SQL sandbox? Which stage would you change to collect safe, longer concurrent workloads without claiming this paired design measures saturation?

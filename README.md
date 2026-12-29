@@ -73,3 +73,7 @@ The fourth command intentionally fails the VM work budget. Live transaction test
 | [First release study](docs/RESULTS.md) | Original Python evidence, preserved at tag v1.0.0 |
 
 The web API accepts a fixed experiment vocabulary. Measurements cover synthetic data, warm SQLite reads and a controlled two-session PostgreSQL schedule. Production load, arbitrary SQL, multi-row anomalies and public capacity require separate validation.
+
+## Investigate your own PostgreSQL query
+
+Run a local, correctness-checked comparison of two SQL statements on a disposable database. Use parameter cases to test when a rewrite helps and see the raw timings and actual execution plans. Start with the [tenant-skew investigation](docs/INVESTIGATE.md).

@@ -1,0 +1,342 @@
+{
+  "cases": [
+    {
+      "name": "rare",
+      "answer": {
+        "rows": 1,
+        "sha256": "bbbd1690371b91c173842e9b8b1d942c44219b5fa1aee9be9d0c6c17dd4524bf"
+      },
+      "baseline": {
+        "client_ms": [
+          0.5117,
+          0.5041,
+          2.3683,
+          1.5158
+        ],
+        "explain": [
+          {
+            "Plan": {
+              "Node Type": "Aggregate",
+              "Strategy": "Plain",
+              "Partial Mode": "Simple",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1614.88,
+              "Total Cost": 1614.88,
+              "Plan Rows": 1,
+              "Plan Width": 16,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 863,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "ql_events",
+                  "Alias": "ql_events",
+                  "Startup Cost": 0,
+                  "Total Cost": 1613,
+                  "Plan Rows": 250,
+                  "Plan Width": 101,
+                  "Actual Rows": 25,
+                  "Actual Loops": 1,
+                  "Filter": "((tenant + 0) = 2)",
+                  "Rows Removed by Filter": 49975,
+                  "Shared Hit Blocks": 863,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.055,
+            "Triggers": [],
+            "Execution Time": 1.879
+          }
+        ]
+      },
+      "candidate": {
+        "client_ms": [
+          1.7972,
+          0,
+          1.4833,
+          0
+        ],
+        "explain": [
+          {
+            "Plan": {
+              "Node Type": "Aggregate",
+              "Strategy": "Plain",
+              "Partial Mode": "Simple",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 9.72,
+              "Total Cost": 9.73,
+              "Plan Rows": 1,
+              "Plan Width": 16,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 3,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Index Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Scan Direction": "Forward",
+                  "Index Name": "ql_events_tenant",
+                  "Relation Name": "ql_events",
+                  "Alias": "ql_events",
+                  "Startup Cost": 0.29,
+                  "Total Cost": 9.51,
+                  "Plan Rows": 28,
+                  "Plan Width": 101,
+                  "Actual Rows": 25,
+                  "Actual Loops": 1,
+                  "Index Cond": "(tenant = 2)",
+                  "Rows Removed by Index Recheck": 0,
+                  "Shared Hit Blocks": 3,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.067,
+            "Triggers": [],
+            "Execution Time": 0.04
+          }
+        ]
+      }
+    },
+    {
+      "name": "dominant",
+      "answer": {
+        "rows": 1,
+        "sha256": "85c99ec8e871240ae0e236fd39f5cda8ab74f0bc2cb27f67e5d69560a08e9bd3"
+      },
+      "baseline": {
+        "client_ms": [
+          13.9456,
+          2.888,
+          15.9441,
+          1.5994
+        ],
+        "explain": [
+          {
+            "Plan": {
+              "Node Type": "Aggregate",
+              "Strategy": "Plain",
+              "Partial Mode": "Simple",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1614.88,
+              "Total Cost": 1614.88,
+              "Plan Rows": 1,
+              "Plan Width": 16,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 863,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "ql_events",
+                  "Alias": "ql_events",
+                  "Startup Cost": 0,
+                  "Total Cost": 1613,
+                  "Plan Rows": 250,
+                  "Plan Width": 101,
+                  "Actual Rows": 49975,
+                  "Actual Loops": 1,
+                  "Filter": "((tenant + 0) = 1)",
+                  "Rows Removed by Filter": 25,
+                  "Shared Hit Blocks": 863,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.052,
+            "Triggers": [],
+            "Execution Time": 9.137
+          }
+        ]
+      },
+      "candidate": {
+        "client_ms": [
+          8.2961,
+          9.5805,
+          9.2402,
+          8.0731
+        ],
+        "explain": [
+          {
+            "Plan": {
+              "Node Type": "Aggregate",
+              "Strategy": "Plain",
+              "Partial Mode": "Simple",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1862.79,
+              "Total Cost": 1862.8,
+              "Plan Rows": 1,
+              "Plan Width": 16,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 863,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "ql_events",
+                  "Alias": "ql_events",
+                  "Startup Cost": 0,
+                  "Total Cost": 1488,
+                  "Plan Rows": 49972,
+                  "Plan Width": 101,
+                  "Actual Rows": 49975,
+                  "Actual Loops": 1,
+                  "Filter": "(tenant = 1)",
+                  "Rows Removed by Filter": 25,
+                  "Shared Hit Blocks": 863,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 0,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.065,
+            "Triggers": [],
+            "Execution Time": 9.055
+          }
+        ]
+      }
+    }
+  ],
+  "format": "querylab-investigation-v1",
+  "hypothesis": "Removing arithmetic from the tenant predicate reduces page work for rare tenants, with less benefit for the dominant tenant.",
+  "manifest_sha256": "20dd24f663552d8300180e5ad9bf1e8ad3e9f37bcac68f6759b80a8ea97978db",
+  "runtime": {
+    "server_version": "16.2",
+    "work_mem": "4MB",
+    "search_path": "experiments",
+    "jit": "on",
+    "max_parallel_workers_per_gather": "2"
+  }
+}
