@@ -16,6 +16,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -28,45 +29,120 @@ type queryCase struct {
 }
 
 type queryManifest struct {
-	Version    int         `json:"version"`
-	Hypothesis string      `json:"hypothesis"`
-	Baseline   string      `json:"baseline"`
-	Candidate  string      `json:"candidate"`
-	Cases      []queryCase `json:"cases"`
+	Version     int         `json:"version"`
+	Hypothesis  string      `json:"hypothesis"`
+	Baseline    string      `json:"baseline"`
+	Candidate   string      `json:"candidate"`
+	ResultOrder string      `json:"result_order"`
+	Cases       []queryCase `json:"cases"`
 }
 
-func loadQueryManifest(r io.Reader) (queryManifest, string, error) {
+func loadQueryManifest(r io.Reader) (queryManifest, error) {
 	var m queryManifest
 	data, err := io.ReadAll(io.LimitReader(r, manifestLimit+1))
 	if err != nil {
-		return m, "", err
+		return m, err
 	}
 	if len(data) > manifestLimit {
-		return m, "", errors.New("manifest exceeds 64 KiB")
+		return m, errors.New("manifest exceeds 64 KiB")
 	}
 	data = bytes.TrimPrefix(data, []byte{0xef, 0xbb, 0xbf})
+	if !utf8.Valid(data) {
+		return m, errors.New("manifest must be UTF-8")
+	}
+	if err := checkManifestKeys(json.NewDecoder(bytes.NewReader(data)), 0); err != nil {
+		return m, err
+	}
 	d := json.NewDecoder(bytes.NewReader(data))
 	d.DisallowUnknownFields()
 	if err := d.Decode(&m); err != nil {
-		return m, "", err
+		return m, err
 	}
 	if d.Decode(new(any)) != io.EOF {
-		return m, "", errors.New("expected exactly one manifest")
+		return m, errors.New("expected exactly one manifest")
 	}
 	if m.Version != 1 || strings.TrimSpace(m.Hypothesis) == "" ||
 		strings.TrimSpace(m.Baseline) == "" || strings.TrimSpace(m.Candidate) == "" ||
 		m.Baseline == m.Candidate || len(m.Cases) < 1 || len(m.Cases) > 6 {
-		return m, "", errors.New("expected version 1, a hypothesis, two distinct statements and 1 to 6 cases")
+		return m, errors.New("expected version 1, a hypothesis, two distinct statements and 1 to 6 cases")
 	}
+	if m.ResultOrder != "" && m.ResultOrder != "ordered" && m.ResultOrder != "unordered" {
+		return m, errors.New("result_order must be ordered or unordered")
+	}
+	m = normalizedQueryManifest(m)
 	seen := make(map[string]bool)
 	for _, c := range m.Cases {
 		if strings.TrimSpace(c.Name) == "" || seen[c.Name] || len(c.Args) > 16 {
-			return m, "", errors.New("cases need unique names and at most 16 arguments")
+			return m, errors.New("cases need unique names and at most 16 arguments")
 		}
 		seen[c.Name] = true
 	}
-	fingerprint := sha256.Sum256(data)
-	return m, hex.EncodeToString(fingerprint[:]), nil
+	return m, nil
+}
+
+// Check duplicate keys before decoding into structs, where last value otherwise wins.
+func checkManifestKeys(d *json.Decoder, depth int) error {
+	if depth > 5 {
+		return errors.New("manifest nesting exceeds schema")
+	}
+	token, err := d.Token()
+	if err != nil {
+		return err
+	}
+	switch token {
+	case json.Delim('{'):
+		seen := make(map[string]bool)
+		for d.More() {
+			key, err := d.Token()
+			if err != nil {
+				return err
+			}
+			field, ok := key.(string)
+			if !ok {
+				return errors.New("expected a manifest field name")
+			}
+			name := strings.ToLower(field)
+			if seen[name] {
+				return errors.New("duplicate manifest key")
+			}
+			seen[name] = true
+			if err := checkManifestKeys(d, depth+1); err != nil {
+				return err
+			}
+		}
+	case json.Delim('['):
+		for d.More() {
+			if err := checkManifestKeys(d, depth+1); err != nil {
+				return err
+			}
+		}
+	default:
+		return nil
+	}
+	_, err = d.Token()
+	return err
+}
+
+func normalizedQueryManifest(m queryManifest) queryManifest {
+	if m.ResultOrder == "" {
+		m.ResultOrder = "ordered"
+	}
+	m.Cases = slices.Clone(m.Cases)
+	for i := range m.Cases {
+		if len(m.Cases[i].Args) == 0 {
+			m.Cases[i].Args = nil
+		}
+	}
+	return m
+}
+
+func queryManifestSHA(m queryManifest) (string, error) {
+	data, err := json.Marshal(normalizedQueryManifest(m))
+	if err != nil {
+		return "", err
+	}
+	digest := sha256.Sum256(data)
+	return hex.EncodeToString(digest[:]), nil
 }
 
 type queryAnswer struct {
@@ -75,7 +151,7 @@ type queryAnswer struct {
 }
 
 type querySide struct {
-	MS   []float64       `json:"client_ms"`
+	MS   []*float64      `json:"client_ms"`
 	Plan json.RawMessage `json:"explain"`
 }
 
@@ -98,9 +174,9 @@ func queryArgs(c queryCase) []any {
 	return args
 }
 
-// Compare a multiset of wire-text rows, including types, NULLs and duplicates.
-func measureQuery(ctx context.Context, tx pgx.Tx, sql string, args []any) (queryAnswer, float64, error) {
-	start := time.Now()
+// Compare named, typed wire-text rows, including NULLs and duplicates.
+func measureQuery(ctx context.Context, tx pgx.Tx, sql string, args []any, unordered bool) (queryAnswer, float64, error) {
+	start := startClock()
 	rows, err := tx.Query(ctx, sql, args...)
 	if err != nil {
 		return queryAnswer{}, 0, err
@@ -125,6 +201,8 @@ func measureQuery(ctx context.Context, tx pgx.Tx, sql string, args []any) (query
 	writeSize(uint64(len(fields)))
 	for _, field := range fields {
 		writeSize(uint64(field.DataTypeOID))
+		writeSize(uint64(len(field.Name)))
+		_, _ = io.WriteString(hash, field.Name)
 	}
 	header := hash.Sum(nil)
 	var rowHashes [][sha256.Size]byte
@@ -153,8 +231,10 @@ func measureQuery(ctx context.Context, tx pgx.Tx, sql string, args []any) (query
 	if err := rows.Err(); err != nil {
 		return queryAnswer{}, 0, err
 	}
-	elapsed := float64(time.Since(start)) / float64(time.Millisecond)
-	slices.SortFunc(rowHashes, func(a, b [sha256.Size]byte) int { return bytes.Compare(a[:], b[:]) })
+	elapsed := elapsedMS(start)
+	if unordered {
+		slices.SortFunc(rowHashes, func(a, b [sha256.Size]byte) int { return bytes.Compare(a[:], b[:]) })
+	}
 	hash.Reset()
 	_, _ = hash.Write(header)
 	for _, digest := range rowHashes {
@@ -168,34 +248,46 @@ func compareQueryCase(ctx context.Context, tx pgx.Tx, m queryManifest, c queryCa
 	args := queryArgs(c)
 	sql := [2]string{m.Baseline, m.Candidate}
 	sides := [2]*querySide{&r.Baseline, &r.Candidate}
+	labels := [2]string{"baseline", "candidate"}
 	// One warmup per side, then four paired rounds with balanced order.
 	for round, order := range [][2]int{{0, 1}, {0, 1}, {1, 0}, {0, 1}, {1, 0}} {
 		for _, side := range order {
-			answer, elapsed, err := measureQuery(ctx, tx, sql[side], args)
+			answer, elapsed, err := measureQuery(ctx, tx, sql[side], args, m.ResultOrder == "unordered")
 			if err != nil {
-				return r, fmt.Errorf("side %d: %w", side+1, err)
+				return r, fmt.Errorf("%s: %w", labels[side], err)
 			}
 			if round == 0 && side == 0 {
 				r.Answer = answer
 			}
 			if r.Answer != answer {
-				return r, errors.New("result fingerprint changed across statements or repetitions")
+				return r, fmt.Errorf("%s result fingerprint differs from initial baseline (%s comparison, expected %d rows, got %d)",
+					labels[side], m.ResultOrder, r.Answer.Rows, answer.Rows)
 			}
 			if round > 0 {
-				sides[side].MS = append(sides[side].MS, elapsed)
+				// A below-resolution elapsed interval is unavailable.
+				var sample *float64
+				if elapsed > 0 {
+					sample = &elapsed
+				}
+				sides[side].MS = append(sides[side].MS, sample)
 			}
 		}
 	}
 	for side, statement := range sql {
 		err := tx.QueryRow(ctx, "EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, FORMAT JSON) "+statement, args...).Scan(&sides[side].Plan)
 		if err != nil {
-			return r, fmt.Errorf("side %d plan: %w", side+1, err)
+			return r, fmt.Errorf("%s plan: %w", labels[side], err)
 		}
 	}
 	return r, nil
 }
 
-func investigate(ctx context.Context, dsn string, m queryManifest, fingerprint string) (Report, error) {
+func investigate(ctx context.Context, dsn string, m queryManifest) (Report, error) {
+	m = normalizedQueryManifest(m)
+	fingerprint, err := queryManifestSHA(m)
+	if err != nil {
+		return nil, err
+	}
 	db, err := pgx.Connect(ctx, dsn)
 	if err != nil {
 		return nil, errors.New("could not connect to the investigation database")
@@ -225,18 +317,19 @@ func investigate(ctx context.Context, dsn string, m queryManifest, fingerprint s
 		return nil, err
 	}
 	var cases []queryCaseReport
-	for i, c := range m.Cases {
+	for _, c := range m.Cases {
 		result, err := compareQueryCase(ctx, tx, m, c)
 		if err != nil {
-			return nil, fmt.Errorf("case %d: %w", i+1, err)
+			return nil, fmt.Errorf("case %q: %w", c.Name, err)
 		}
 		cases = append(cases, result)
 	}
 	if err := tx.Rollback(ctx); err != nil {
 		return nil, err
 	}
-	return Report{"format": "querylab-investigation-v1", "manifest_sha256": fingerprint,
-		"hypothesis": m.Hypothesis, "runtime": runtime, "cases": cases}, nil
+	return Report{"format": "querylab-investigation-v2", "manifest_sha256": fingerprint,
+		"result_order": m.ResultOrder,
+		"hypothesis":   m.Hypothesis, "runtime": runtime, "cases": cases}, nil
 }
 
 func investigateCLI(args []string, out io.Writer) error {
@@ -257,7 +350,7 @@ func investigateCLI(args []string, out io.Writer) error {
 		return err
 	}
 	defer file.Close()
-	m, fingerprint, err := loadQueryManifest(file)
+	m, err := loadQueryManifest(file)
 	if err != nil {
 		return err
 	}
@@ -265,7 +358,7 @@ func investigateCLI(args []string, out io.Writer) error {
 	defer release()
 	ctx, cancel := context.WithTimeout(stop, 45*time.Second)
 	defer cancel()
-	report, err := investigate(ctx, dsn, m, fingerprint)
+	report, err := investigate(ctx, dsn, m)
 	if err != nil {
 		return err
 	}
