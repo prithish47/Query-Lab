@@ -12,6 +12,7 @@ import (
 )
 
 const feedBody = `{"scenario":"feed","strategy":"compound","seed":42,"rows":10000,"skew":10}`
+const poolBody = `{"scenario":"pool","workers":8,"pool_size":4,"work_ms":30}`
 const inventoryBody = `{"scenario":"inventory","stock":1,"quantity":1,"hold_ms":50}`
 
 func requestRun(ctx context.Context, handler http.Handler, body, media string) *httptest.ResponseRecorder {
@@ -46,6 +47,11 @@ func TestHTTPValidation(t *testing.T) {
 		{strings.Replace(feedBody, "42", `42,"sql":"SELECT 1"`, 1), 400},
 		{strings.Replace(inventoryBody, "50", "9999", 1), 400},
 		{inventoryBody, 503},
+		{poolBody, 503},
+		{strings.Replace(poolBody, "8", "128", 1), 400},
+		{strings.Replace(poolBody, "4", "1", 1), 400},
+		{strings.Replace(poolBody, "30", "null", 1), 400},
+		{strings.Replace(poolBody, "\"workers\":8", "\"rows\":10000", 1), 400},
 		{feedBody + strings.Repeat(" ", 4097), 413},
 	} {
 		w := requestRun(context.Background(), handler, tc.body, "application/json")

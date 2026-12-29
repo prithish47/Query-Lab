@@ -87,7 +87,7 @@ func (l *lab) run(w http.ResponseWriter, r *http.Request) {
 		fail(400, "Invalid experiment settings.")
 		return
 	}
-	if cfg.Scenario == "inventory" && os.Getenv("QUERYLAB_DSN") == "" {
+	if postgresScenario(cfg.Scenario) && os.Getenv("QUERYLAB_DSN") == "" {
 		fail(503, "PostgreSQL lab is offline.")
 		return
 	}
@@ -139,6 +139,9 @@ func routes(execute func(context.Context, Config) (Report, error)) http.Handler 
 
 func execute(ctx context.Context, c Config) (Report, error) {
 	// PostgreSQL needs cooperative cancellation to unwind transactions and clean up.
+	if c.Scenario == "pool" {
+		return poolRun(ctx, c)
+	}
 	if c.Scenario == "inventory" {
 		return inventory(ctx, c)
 	}
@@ -169,11 +172,13 @@ func command(args []string) error {
 	switch args[0] {
 	case "local":
 		return local(args[1:])
+	case "pool":
+		return poolCLI(args[1:], os.Stdout)
 	case "bench", "study":
 		return benchmarkCLI(args)
 	case "sqlite-worker":
 		cfg, err := readConfig(os.Stdin)
-		if err != nil || cfg.Scenario == "inventory" {
+		if err != nil || postgresScenario(cfg.Scenario) {
 			return invalid
 		}
 		result, err := sqliteRun(context.Background(), cfg)
@@ -202,7 +207,7 @@ func command(args []string) error {
 			return server.Shutdown(ctx)
 		}
 	default:
-		return errors.New("expected serve, local, bench or study")
+		return errors.New("expected serve, local, bench, study or pool")
 	}
 }
 

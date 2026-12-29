@@ -17,12 +17,28 @@ type Config struct {
 	Skew     int    `json:"skew,omitempty"`
 	Stock    int    `json:"stock,omitempty"`
 	Quantity int    `json:"quantity,omitempty"`
+	Workers  int    `json:"workers,omitempty"`
+	PoolSize int    `json:"pool_size,omitempty"`
+	WorkMS   int    `json:"work_ms,omitempty"`
 	HoldMS   int    `json:"hold_ms,omitempty"`
 }
 
 var invalid = errors.New("invalid experiment settings")
 
+func postgresScenario(s string) bool { return s == "inventory" || s == "pool" }
+
 func validate(c Config) error {
+	if c.Scenario == "pool" {
+		if !slices.Contains([]int{4, 8}, c.Workers) || !slices.Contains([]int{2, 4}, c.PoolSize) ||
+			!slices.Contains([]int{10, 30}, c.WorkMS) || c.Strategy != "" || c.Seed != 0 || c.Rows != 0 || c.Skew != 0 ||
+			c.Stock != 0 || c.Quantity != 0 || c.HoldMS != 0 {
+			return invalid
+		}
+		return nil
+	}
+	if c.Workers != 0 || c.PoolSize != 0 || c.WorkMS != 0 {
+		return invalid
+	}
 	if c.Scenario == "inventory" {
 		if !slices.Contains([]int{1, 5, 20}, c.Stock) || c.Quantity < 1 || c.Quantity > c.Stock || !slices.Contains([]int{50, 200, 500}, c.HoldMS) || c.Strategy != "" || c.Seed != 0 || c.Rows != 0 || c.Skew != 0 {
 			return invalid
@@ -46,7 +62,7 @@ func readConfig(r io.Reader) (Config, error) {
 	if tok, err := decoder.Token(); err != nil || tok != json.Delim('{') {
 		return cfg, invalid
 	}
-	fields := map[string]any{"scenario": &cfg.Scenario, "strategy": &cfg.Strategy, "rows": &cfg.Rows, "skew": &cfg.Skew, "seed": &cfg.Seed, "stock": &cfg.Stock, "quantity": &cfg.Quantity, "hold_ms": &cfg.HoldMS}
+	fields := map[string]any{"scenario": &cfg.Scenario, "strategy": &cfg.Strategy, "rows": &cfg.Rows, "skew": &cfg.Skew, "seed": &cfg.Seed, "stock": &cfg.Stock, "quantity": &cfg.Quantity, "hold_ms": &cfg.HoldMS, "workers": &cfg.Workers, "pool_size": &cfg.PoolSize, "work_ms": &cfg.WorkMS}
 	count := 0
 	for decoder.More() {
 		token, err := decoder.Token()
@@ -60,7 +76,7 @@ func readConfig(r io.Reader) (Config, error) {
 	if _, err := decoder.Token(); err != nil || decoder.Decode(new(any)) != io.EOF {
 		return cfg, invalid
 	}
-	if (cfg.Scenario == "inventory" && count != 4) || (cfg.Scenario != "inventory" && count != 5) {
+	if (postgresScenario(cfg.Scenario) && count != 4) || (!postgresScenario(cfg.Scenario) && count != 5) {
 		return cfg, invalid
 	}
 	return cfg, validate(cfg)
