@@ -13,27 +13,26 @@
   <script defer src="/static/app.js"></script>
 </head>
 <body>
-  <header><div class="wrap line">
-    <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
-      <path fill="#2649e8" d="M0 0H36V36H0Z" />
-      <path fill="none" stroke="white" stroke-width="3" d="M8 12L18 7L28 12L18 17Z M8 18L18 23L28 18 M8 24L18 29L23 26 M24 24L29 29"/>
-    </svg>QueryLab</div>
+  <a class="skip" href="#main">Skip to investigation</a>
+  <aside class="rail">
+    <div class="brand"><img src="/static/icon.svg" width="31" height="31" alt="">QueryLab</div>
     <nav aria-label="Investigations">
-      <button id="indexes" aria-pressed="true">Indexes</button>
-      <button id="transactions" aria-pressed="false">Transactions</button>
-      <button id="pools" aria-pressed="false">Pools</button>
+      <button id="indexes" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/></svg>Indexes</button>
+      <button id="transactions" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></svg>Transactions</button>
+      <button id="pools" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5v12H4zm6 6h5m0-6h5m-5 6h5m-5 6h5m-5-12v12"/></svg>Pools</button>
     </nav>
-    <span id="engine">SQLite</span>
     <button id="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v6l4 2"/></svg>History <span id="total">0</span></button>
-  </div></header>
-  <main class="wrap">
-    <div class="line title">
-      <div><h1>Index lab</h1><p id="subtitle">Measure how one index changes read speed, write cost and storage.</p></div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <div class="toolbar"><span id="engine">SQLite</span>
       <button id="export" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v5h16v-5"/></svg>Export JSON</button>
     </div>
+    <header class="title">
+      <h1>Index lab</h1><p id="subtitle">Measure how one index changes read speed, write cost and storage.</p>
+    </header>
     <div class="workspace">
       <form id="pool" class="panel" hidden>
-        <div class="line"><h2>Connection pool</h2><button type="reset" class="link">Reset</button></div>
+        <div class="line"><h2>Run settings</h2><button type="reset" class="link">Reset</button></div>
         <input name="scenario" type="hidden" value="pool">
         <fieldset><legend>Arrival model</legend><div class="switch">
           <label><input type="radio" name="mode" value="closed" checked><span>Closed loop</span></label>
@@ -59,10 +58,11 @@
           <label><input type="radio" name="work_ms" value="30"><span>30 ms</span></label>
         </div></fieldset>
         <p>PostgreSQL holds each connection during a controlled sleep and a small aggregate query.</p>
-        <button id="run-pool">Run experiment <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>
+        <button id="run-pool" aria-keyshortcuts="Control+Enter Meta+Enter">Run experiment <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>
+        <p class="run-shortcut"><kbd>Ctrl+Enter</kbd> / <kbd>Cmd+Enter</kbd></p>
       </form>
       <form id="inventory" class="panel" hidden>
-        <div class="line"><h2>Inventory race</h2><button type="reset" class="link">Reset</button></div>
+        <div class="line"><h2>Run settings</h2><button type="reset" class="link">Reset</button></div>
         <input name="scenario" type="hidden" value="inventory">
         <label for="stock">Starting stock</label>
         <select id="stock" name="stock">
@@ -77,10 +77,11 @@
           <label><input type="radio" name="hold_ms" value="500"><span>500 ms</span></label>
         </div></fieldset>
         <p>Session A keeps the row locked while session B attempts its update.</p>
-        <button id="run-inventory">Run experiment <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>
+        <button id="run-inventory" aria-keyshortcuts="Control+Enter Meta+Enter">Run experiment <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>
+        <p class="run-shortcut"><kbd>Ctrl+Enter</kbd> / <kbd>Cmd+Enter</kbd></p>
       </form>
       <form id="controls" class="panel">
-        <div class="line"><h2>Experiment</h2><button type="reset" class="link">Reset</button></div>
+        <div class="line"><h2>Run settings</h2><button type="reset" class="link">Reset</button></div>
         <label for="scenario">Workload</label>
         <select id="scenario" name="scenario">
           <option value="feed">Recent orders</option><option value="revenue">Revenue by status</option><option value="queue">Pending queue</option>
@@ -102,11 +103,16 @@
           <option value="tenant">Tenant only</option><option value="compound" selected>Compound</option><option value="covering">Covering</option>
         </select>
         <p id="strategy-note"></p>
-        <button id="run">Run experiment <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>
+        <button id="run" aria-keyshortcuts="Control+Enter Meta+Enter">Run experiment <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>
+        <p class="run-shortcut"><kbd>Ctrl+Enter</kbd> / <kbd>Cmd+Enter</kbd></p>
       </form>
       <div class="output">
-        <div id="notice" role="status"></div>
-        <section id="intro" class="panel">
+        <div class="run-status" id="run-status">
+          <div id="notice" role="status"></div>
+          <button id="cancel-run" type="button" hidden>Cancel run</button>
+        </div>
+        <section id="intro" class="panel empty">
+          <div class="section-label">Before execution</div>
           <h2>Would you keep this index?</h2>
           <p>Run the experiment to compare two copies of the same orders database. QueryLab verifies that both return identical rows before comparing speed.</p>
           <div class="plans">
@@ -117,9 +123,10 @@
           <p>Choose Tenant only and start at 10% tenant share. Repeat at 90%. Compare the full-scan steps and sort operations, then check whether the index still saves time.</p>
         </section>
         <section id="pool-lab" hidden>
-          <div id="pool-preview" class="panel">
+          <div id="pool-preview" class="panel empty">
+            <div class="section-label">Before execution</div>
             <h2>Where does a request spend its time?</h2>
-            <p>Compare a single shared PostgreSQL connection with a larger pool. Each worker waits for its previous query to finish before requesting another connection.</p>
+            <p>Compare a single shared PostgreSQL connection with a larger pool. Use closed loop to measure wait time or paced arrivals to expose missed demand.</p>
             <div class="plans">
               <div><h3>Acquisition</h3><strong>Wait for a connection</strong><p>When all connections are busy, another worker must wait for one to return.</p></div>
               <div><h3>Service</h3><strong>Use the connection</strong><p>Time includes the database round trip and returning the connection to the pool.</p></div>
@@ -128,7 +135,7 @@
           </div>
           <div hidden id="pool-results">
             <div class="panel overview">
-              <div class="line"><h2>Pool outcomes</h2><span class="success" id="pool-verified"></span></div>
+              <div class="line"><h2 tabindex="-1">Pool outcomes</h2><span class="success" id="pool-verified"></span></div>
               <p id="pool-setup"></p>
               <div id="pool-rates"></div>
               <p id="pool-conclusion"></p>
@@ -139,7 +146,7 @@
               <div class="legend" id="pool-legend"><span>Acquisition</span><span>Service</span></div>
               <div id="pool-chart"></div>
               <div class="table-wrap"><table>
-                <thead><tr><th>Phase</th><th>Pool</th><th>p50</th><th>p95</th><th>Max</th></tr></thead>
+                <thead><tr><th scope="col">Phase</th><th scope="col">Pool</th><th scope="col">p50</th><th scope="col">p95</th><th scope="col">Max</th></tr></thead>
                 <tbody id="pool-metrics"></tbody>
               </table></div>
               <p id="pool-limits"></p>
@@ -152,7 +159,8 @@
           </div>
         </section>
         <section id="race" hidden>
-          <div id="preview" class="panel">
+          <div id="preview" class="panel empty">
+            <div class="section-label">Before execution</div>
             <h2>Can two buyers reserve the last unit?</h2>
             <p>Both sessions read the same stock before either updates it. Compare two ways of writing the new balance under PostgreSQL Read Committed.</p>
             <div class="plans">
@@ -164,7 +172,7 @@ WHERE stock &gt;= :qty</pre><p>Let PostgreSQL check the current balance as it up
           </div>
           <div id="findings" hidden>
             <div class="panel overview">
-              <div class="line"><h2>Reservation outcomes</h2><span id="inventory-provenance"></span></div>
+              <div class="line"><h2 tabindex="-1">Reservation outcomes</h2><span id="inventory-provenance"></span></div>
               <p id="race-setup"></p>
               <div class="outcomes" id="outcomes"></div>
               <p id="conclusion"></p>
@@ -183,20 +191,20 @@ WHERE stock &gt;= :qty</pre><p>Let PostgreSQL check the current balance as it up
         </section>
         <section id="report" hidden>
           <div class="panel overview">
-            <div class="line"><h2 id="name"></h2><span class="success">✓ Results match</span></div>
+            <div class="line"><h2 id="name" tabindex="-1"></h2><span class="success">✓ Results match</span></div>
             <p id="setup"></p>
             <div class="chart-layout">
-              <div class="summary"><span class="eyebrow">Read speedup</span>
+              <div class="summary"><span class="eyebrow">Median read ratio</span>
                 <strong id="ratio"></strong><p id="comparison"></p>
               </div>
               <div>
-                <div class="legend"><span>Baseline</span><span>Candidate</span></div>
+                <div class="chart-key"><span>Read latency (ms)</span><div class="legend"><span>Baseline</span><span>Candidate</span></div></div>
                 <svg id="chart" viewBox="0 0 410 150" role="img" aria-label="Read latency in milliseconds per measured trial"></svg>
-                <p class="caption">Read latency (ms) by trial</p>
+                <div class="trial-inspector"><label for="trial">Trial</label><select id="trial"></select><output id="trial-values" for="trial"></output></div>
               </div>
             </div>
             <div class="table-wrap"><table>
-              <thead><tr><th>Measurement</th><th>Baseline</th><th>Candidate</th><th>Change</th></tr></thead>
+              <thead><tr><th scope="col">Measurement</th><th scope="col">Baseline</th><th scope="col">Candidate</th><th scope="col">Change</th></tr></thead>
               <tbody id="metrics"></tbody>
             </table></div>
             <p id="cost"></p>
@@ -215,7 +223,7 @@ WHERE stock &gt;= :qty</pre><p>Let PostgreSQL check the current balance as it up
             <div class="plans"><div><h3>Baseline</h3><ul id="base-plan"></ul></div>
               <div><h3>Candidate</h3><ul id="candidate-plan"></ul></div></div>
             <details><summary>Raw timings &amp; verification</summary>
-              <div class="table-wrap"><table><thead><tr><th>Trial</th><th>Read A</th><th>Read B</th><th>Write A</th><th>Write B</th></tr></thead>
+              <div class="table-wrap"><table><thead><tr><th scope="col">Trial</th><th scope="col">Read A</th><th scope="col">Read B</th><th scope="col">Write A</th><th scope="col">Write B</th></tr></thead>
                 <tbody id="raw"></tbody></table></div>
               <p>All timings in milliseconds. A is the baseline and B is the candidate. Each write trial inserts 200 rows and rolls back.</p>
               <p id="counter-method"></p>
@@ -226,8 +234,8 @@ WHERE stock &gt;= :qty</pre><p>Let PostgreSQL check the current balance as it up
       </div>
     </div>
   </main>
-  <dialog id="drawer">
-    <div class="line"><h2>Run history</h2><button id="close">Close</button></div>
+  <dialog id="drawer" aria-labelledby="history-title">
+    <div class="line"><h2 id="history-title">Run history</h2><button id="close">Close</button></div>
     <p id="saved"></p><div id="entries"></div>
   </dialog>
 </body>

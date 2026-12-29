@@ -11,6 +11,7 @@ const labs = new Map([
 ]);
 let controls = indexes;
 let busy = false;
+let activeRun;
 const latest = new Map();
 const scenarios = {
   feed: ["Recent orders", "Fetch the 50 newest orders for tenant 1."],
@@ -51,6 +52,8 @@ function describe() {
 
 function drawChart(first, second) {
   const chart = byId("chart");
+  const trial = byId("trial");
+  trial.replaceChildren(...first.map((_, i) => element("option", String(i + 1))));
   chart.replaceChildren();
   function draw(tag, attributes, label = "") {
     const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -64,13 +67,13 @@ function drawChart(first, second) {
   const y = value => 124 - 110 * value / peak;
   for (let i = 0; i <= 4; i++) {
     const value = i * peak / 4;
-    draw("line", {x1: 48, x2: 404, y1: y(value), y2: y(value), stroke: "#dde2ea"});
+    draw("line", {x1: 48, x2: 404, y1: y(value), y2: y(value), stroke: "var(--line)"});
     draw("text", {x: 42, y: y(value) + 4, "text-anchor": "end"}, Number(value.toPrecision(3)));
   }
   first.forEach((_, i) => draw("text", {x: x(i), y: 144, "text-anchor": "middle"}, i + 1));
   function plot(values, color, label) {
     const points = values.map((v, i) => x(i) + "," + y(v)).join(" ");
-    draw("polyline", {points, fill: "none", stroke: color, "stroke-width": 2.4});
+    draw("polyline", {points, fill: "none", stroke: color, "stroke-width": 2.2, "stroke-dasharray": label === "Baseline" ? "4 3" : "none"});
     values.forEach((v, i) => {
       const dot = draw("circle", {cx: x(i), cy: y(v), r: 4, fill: color, stroke: "white"});
       const title = document.createElementNS(chart.namespaceURI, "title");
@@ -78,8 +81,16 @@ function drawChart(first, second) {
       dot.append(title);
     });
   }
-  plot(first, "#00796c", "Baseline");
-  plot(second, "#2949df", "Candidate");
+  const marker = draw("line", {y1: 13, y2: 125, stroke: "var(--muted)", "stroke-dasharray": "2 3"});
+  plot(first, "var(--baseline)", "Baseline");
+  plot(second, "var(--candidate)", "Candidate");
+  trial.onchange = () => {
+    const i = trial.selectedIndex;
+    marker.setAttribute("x1", x(i));
+    marker.setAttribute("x2", x(i));
+    text("trial-values", "Baseline " + ms(first[i]) + " / Candidate " + ms(second[i]));
+  };
+  trial.onchange();
 }
 
 function row(...values) {
@@ -195,6 +206,13 @@ async function execute(reference) {
     text("notice", "Check the experiment settings and try again.");
     return;
   }
+  const controller = new AbortController();
+  activeRun = controller;
+  const cancel = byId("cancel-run");
+  const submit = controls.querySelector('button[aria-keyshortcuts]');
+  const restore = document.activeElement === submit;
+  let finished = false;
+  cancel.hidden = false;
   const inputs = [...controls.elements, byId("history"), byId("export"), ...document.querySelectorAll("nav button")];
   inputs.forEach(node => node.disabled = true);
   byId("notice").className = "";
@@ -204,11 +222,12 @@ async function execute(reference) {
   try {
     const response = await fetch("/api/run", {
       method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify(config), signal: AbortSignal.timeout(30000)
+      body: JSON.stringify(config), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(30000)])
     });
     const run = await response.json();
     if (!response.ok) throw new Error(run.error || "Experiment failed.");
     show(run);
+    finished = true;
     saveRun(run);
     if (reference?.imported) {
       let message = "Fresh run completed with the imported settings. Inspect both reports in History.";
@@ -222,16 +241,39 @@ async function execute(reference) {
       text("notice", message);
     }
   } catch (error) {
-    byId("notice").className = "error";
-    text("notice", error.message + (current?.imported ? " Imported results still shown." :
+    byId("notice").className = controller.signal.aborted ? "" : "error";
+    const reason = controller.signal.aborted ? "Run cancelled." :
+      error.name === "TimeoutError" ? "Run timed out." : error.message;
+    text("notice", reason + (current?.imported ? " Imported results still shown." :
       current ? " Previous results shown." : " Try again."));
   } finally {
     busy = false;
+    activeRun = undefined;
+    const cancelledFromButton = document.activeElement === cancel;
+    cancel.hidden = true;
     inputs.forEach(node => node.disabled = false);
     if (controls === pool) updatePoolMode();
     byId("export").disabled = !current;
+    if (restore || cancelledFromButton) {
+      if (finished) focusEvidence();
+      else submit.focus();
+    }
   }
 }
+
+function focusEvidence() {
+  const id = controls === indexes ? "report" : controls === inventory ? "findings" : "pool-results";
+  byId(id).querySelector("h2").focus({preventScroll: window.matchMedia("(min-width: 641px)").matches});
+}
+
+byId("cancel-run").onclick = () => activeRun?.abort();
+document.addEventListener("keydown", event => {
+  if (event.key !== "Enter" || !(event.ctrlKey || event.metaKey) ||
+      event.repeat || busy || byId("drawer").open) return;
+  event.preventDefault();
+  controls.querySelector('button[aria-keyshortcuts]').focus();
+  controls.requestSubmit();
+});
 
 function settingsForm(c) {
   return c.scenario === "inventory" ? inventory : c.scenario === "pool" ? pool : indexes;
@@ -268,7 +310,10 @@ function openHistory() {
       button.onclick = () => {
         loadSettings(c);
         drawer.close();
-        if (label === "View") show(run);
+        if (label === "View") {
+          show(run);
+          focusEvidence();
+        }
         else execute(run);
       };
       actions.append(button);

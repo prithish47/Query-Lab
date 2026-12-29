@@ -11,22 +11,64 @@ function poolSamples(path) {
 }
 
 function latencyPlot(path, peak) {
-  const panel = element("div", "");
+  const panel = element("section", "");
+  panel.className = "pool-plot";
   const bars = element("div", "");
   bars.className = "latency-bars";
+  bars.setAttribute("aria-hidden", "true");
   const sorted = poolSamples(path).sort((a, b) => a.total_ms - b.total_ms);
-  for (const sample of sorted) {
+  const axis = element("div", "");
+  axis.className = "latency-axis";
+  axis.setAttribute("aria-hidden", "true");
+  for (const fraction of [1, .75, .5, .25, 0]) {
+    axis.append(element("span", Number((peak * fraction).toPrecision(3))));
+  }
+  const frame = element("div", "");
+  frame.className = "latency-frame";
+  frame.append(axis, bars);
+  const scrub = document.createElement("input");
+  scrub.type = "range";
+  scrub.min = 1;
+  scrub.max = sorted.length;
+  scrub.value = Math.ceil(sorted.length * .95);
+  scrub.setAttribute("aria-label", poolLabel(path) + " operation by latency rank");
+  const readout = element("div", "");
+  readout.className = "sample-readout";
+  let selected;
+  function selectSample() {
+    const index = scrub.valueAsNumber - 1;
+    const sample = sorted[index];
+    selected?.classList.remove("selected");
+    selected = bars.children[index];
+    selected.classList.add("selected");
+    const rank = "Rank " + (index + 1) + " / " + sorted.length;
+    readout.replaceChildren(element("span", rank), element("strong", ms(sample.total_ms)),
+      element("span", "Acquire " + ms(sample.acquire_ms) + " · Service " + ms(sample.service_ms)));
+    scrub.setAttribute("aria-valuetext", rank + ", total " + ms(sample.total_ms) +
+      ", acquire " + ms(sample.acquire_ms) + ", service " + ms(sample.service_ms));
+  }
+  sorted.forEach((sample, index) => {
     const bar = element("div", "");
-    bar.title = "Acquire " + ms(sample.acquire_ms) + " · Service " + ms(sample.service_ms) +
-      " · Total " + ms(sample.total_ms);
+    bar.title = "Rank " + (index + 1) + " · Total " + ms(sample.total_ms);
     for (const duration of [sample.acquire_ms, sample.service_ms]) {
       const segment = element("span", "");
       segment.style.height = 100 * duration / peak + "%";
       bar.append(segment);
     }
+    bar.onclick = () => {
+      scrub.value = index + 1;
+      selectSample();
+    };
     bars.append(bar);
-  }
-  panel.append(element("strong", poolLabel(path)), bars, element("p", "0 – " + ms(peak) + " · " + sorted.length + " operations"));
+  });
+  const heading = element("div", "");
+  heading.className = "plot-heading";
+  heading.append(element("strong", poolLabel(path)), element("span", "ms"));
+  const axisLabel = element("div", "Operation rank");
+  axisLabel.className = "plot-axis-label";
+  scrub.oninput = selectSample;
+  selectSample();
+  panel.append(heading, frame, axisLabel, scrub, readout);
   return panel;
 }
 
@@ -76,18 +118,28 @@ function showPacedPool(run) {
     run.config.workers + " in-flight slots per trial");
   const statuses = [["on_time","On time"],["late","Late"],["expired","Expired"],["dropped","Dropped"]];
   byId("pool-chart").replaceChildren(...paths.map(path => {
-    const panel = element("div", "");
+    const panel = element("section", "");
+    panel.className = "pool-plot";
     const bar = element("div", "");
     bar.className = "outcome-bar";
+    bar.setAttribute("aria-hidden", "true");
+    const counts = element("dl", "");
+    counts.className = "outcome-counts";
     for (const [key, label] of statuses) {
       const segment = element("span", "");
       segment.className = key;
       segment.style.width = 100 * path[key] / path.offered + "%";
       segment.title = label + " " + path[key];
       bar.append(segment);
+      const item = element("div", "");
+      item.className = key;
+      item.append(element("dt", label), element("dd", String(path[key])));
+      counts.append(item);
     }
-    panel.append(element("strong", poolLabel(path)), bar,
-      element("p", statuses.map(([key,label]) => label + " " + path[key]).join(" · ")));
+    const heading = element("div", "");
+    heading.className = "plot-heading";
+    heading.append(element("strong", poolLabel(path)), element("span", path.offered + " offered"));
+    panel.append(heading, bar, counts);
     return panel;
   }));
   const body = byId("pool-metrics");
@@ -120,8 +172,8 @@ function showPacedPool(run) {
 function showPool(run) {
   const paced = run.config.mode === "open";
   text("pool-chart-title", paced ? "Outcomes by connection limit" : "Latency distribution");
-  text("pool-caption", paced ? "Every scheduled arrival contributes to the stacked bar." :
-    "Each column is one operation, sorted by total duration within its pool. Both plots share a vertical scale.");
+  text("pool-caption", paced ? "Counts include every scheduled arrival. On-time throughput uses only requests that met the deadline." :
+    "Both plots share a latency scale. Select a rank to inspect its acquisition and service time.");
   byId("pool-legend").hidden = paced;
   const {baseline, candidate} = run;
   const paths = [baseline, candidate];
@@ -148,7 +200,7 @@ function showPool(run) {
   text("pool-conclusion", "The larger pool delivered " + ratio.toFixed(2) +
     "× the baseline throughput. The 95th percentile for acquiring a connection went from " +
     ms(baseline.acquire_ms.p95) + " to " + ms(candidate.acquire_ms.p95) + ".");
-  const peak = Math.max(...paths.map(path => path.total_ms.max));
+  const peak = Math.max(...paths.map(path => path.total_ms.max), Number.EPSILON);
   byId("pool-chart").replaceChildren(...paths.map(path => latencyPlot(path, peak)));
   const body = byId("pool-metrics");
   body.replaceChildren();
