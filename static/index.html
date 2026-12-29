@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Index lab · QueryLab</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap line">
+    <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+      <path fill="#2649e8" d="M0 0H36V36H0Z" />
+      <path fill="none" stroke="white" stroke-width="3" d="M8 12L18 7L28 12L18 17Z M8 18L18 23L28 18 M8 24L18 29L23 26 M24 24L29 29"/>
+    </svg>QueryLab</div>
+    <span id="engine">SQLite</span>
+    <button id="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v6l4 2"/></svg>History <span id="total">0</span></button>
+  </div></header>
+  <main class="wrap">
+    <div class="line title">
+      <div><h1>Index lab</h1><p>Measure how one index changes read speed, write cost and storage.</p></div>
+      <button id="export" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v5h16v-5"/></svg>Export JSON</button>
+    </div>
+    <div class="workspace">
+      <form id="controls" class="panel">
+        <div class="line"><h2>Experiment</h2><button type="reset" class="link">Reset</button></div>
+        <label for="scenario">Workload</label>
+        <select id="scenario" name="scenario">
+          <option value="feed">Recent orders</option><option value="revenue">Revenue by status</option><option value="queue">Pending queue</option>
+        </select>
+        <p id="description"></p>
+        <fieldset><legend>Order rows</legend><div class="switch">
+          <label><input type="radio" name="rows" value="10000"><span>10K</span></label>
+          <label><input type="radio" name="rows" value="50000" checked><span>50K</span></label>
+          <label><input type="radio" name="rows" value="200000"><span>200K</span></label>
+        </div></fieldset>
+        <fieldset><legend>Tenant 1 share</legend><div class="switch">
+          <label><input type="radio" name="skew" value="10" checked><span>10%</span></label>
+          <label><input type="radio" name="skew" value="50"><span>50%</span></label>
+          <label><input type="radio" name="skew" value="90"><span>90%</span></label>
+        </div></fieldset>
+        <label for="seed">Data seed</label><input id="seed" name="seed" type="number" required min="1" max="999999" value="42">
+        <label for="strategy">Candidate index</label>
+        <select id="strategy" name="strategy">
+          <option value="tenant">Tenant only</option><option value="compound" selected>Compound</option><option value="covering">Covering</option>
+        </select>
+        <p id="strategy-note"></p>
+        <button id="run">Run experiment <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="output">
+        <div id="notice" role="status"></div>
+        <section id="report" hidden>
+          <div class="panel overview">
+            <div class="line"><h2 id="name"></h2><span class="success">✓ Results match</span></div>
+            <p id="setup"></p>
+            <div class="chart-layout">
+              <div class="summary"><span class="eyebrow">Read speedup</span>
+                <strong id="ratio"></strong><p id="comparison"></p>
+              </div>
+              <div>
+                <div class="legend"><span>Baseline</span><span>Candidate</span></div>
+                <svg id="chart" viewBox="0 0 410 150" role="img" aria-label="Read latency in milliseconds per measured trial"></svg>
+                <p class="caption">Read latency (ms) by trial</p>
+              </div>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Measurement</th><th>Baseline</th><th>Candidate</th><th>Change</th></tr></thead>
+              <tbody id="metrics"></tbody>
+            </table></div>
+            <p id="cost"></p>
+          </div>
+          <div class="panel evidence">
+            <h2>When does the index pay off?</h2>
+            <label for="mix">Reads per 200 inserts</label>
+            <input id="mix" type="number" min="0" max="1000000" value="10" step="1">
+            <p id="estimate" role="status"></p>
+            <p>Estimate from measured medians, assuming sequential work and stable costs. Ignores contention, growth and durable commits.</p>
+          </div>
+          <div class="panel evidence">
+            <h2>Query &amp; execution plans</h2>
+            <pre id="sql"></pre><p id="params"></p>
+            <pre id="ddl"></pre>
+            <div class="plans"><div><h3>Baseline</h3><ul id="base-plan"></ul></div>
+              <div><h3>Candidate</h3><ul id="candidate-plan"></ul></div></div>
+            <details><summary>Raw timings &amp; verification</summary>
+              <div class="table-wrap"><table><thead><tr><th>Trial</th><th>Read A</th><th>Read B</th><th>Write A</th><th>Write B</th></tr></thead>
+                <tbody id="raw"></tbody></table></div>
+              <p>All timings in milliseconds. A is the baseline and B is the candidate. Each write trial inserts 200 rows and rolls back. VM steps are estimates from SQLite progress callbacks.</p>
+              <p id="verification"></p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <dialog id="drawer">
+    <div class="line"><h2>Run history</h2><button id="close">Close</button></div>
+    <p id="saved"></p><div id="entries"></div>
+  </dialog>
+</body>
+</html>

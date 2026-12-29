@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!app.py
+!engine.py
+!static
+!static/**
