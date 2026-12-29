@@ -143,7 +143,7 @@ func TestHTTPWorkerFailureRedaction(t *testing.T) {
 
 func TestHTTPAssets(t *testing.T) {
 	handler := routes(nil)
-	for _, path := range []string{"/", "/static/app.js", "/static/inventory.js", "/static/style.css", "/static/inventory.css", "/static/icon.svg"} {
+	for _, path := range []string{"/", "/lab", "/static/home.js", "/static/home.css", "/static/flow.js", "/static/app.js", "/static/inventory.js", "/static/style.css", "/static/inventory.css", "/static/icon.svg"} {
 		w := getPath(handler, path)
 		if w.Code != 200 || w.Body.Len() == 0 || w.Header().Get("Content-Security-Policy") == "" || w.Header().Get("X-Content-Type-Options") != "nosniff" {
 			t.Errorf("%s status %d or missing security headers", path, w.Code)

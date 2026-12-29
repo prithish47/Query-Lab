@@ -1,0 +1,76 @@
+body { background: var(--night); color: var(--chalk); --gutter: clamp(22px,6vw,122px) }
+header,nav,.enter,.action,.replay { display: flex; align-items: center }
+header { margin: auto var(--gutter); height: 88px; border-bottom: 1px solid #343439; justify-content: space-between; position: relative; z-index: 2 }
+nav { gap: 40px; font-size: 15px; color: #c1c0bf }
+a:hover { color: var(--orange) }
+.enter,.action { gap: 26px; font-weight: 600 }
+.enter span,.action span { font-size: 21px }
+.enter span,.rerun { color: var(--orange) }
+.stage { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(500px,66svh,880px); overflow: hidden }
+canvas { width: 73%; height: 100%; position: absolute; right: -5%; top: 0; z-index: -1 }
+.lead { margin: 6vh var(--gutter); pointer-events: none }
+.lead a { pointer-events: auto }
+.kicker,legend,.record a,.observation span,.rerun,#labs a span:last-child { font: 12px/1.5 var(--mono) }
+.kicker { letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin: 0 }
+h1 { margin: 27px 0; font-size: clamp(64px,7.5vw,152px); letter-spacing: -.075em; line-height: .96; font-weight: 500 }
+em { font-family: Georgia,serif; font-weight: 400; letter-spacing: -.07em; color: var(--orange) }
+.lead p:not(.kicker) { max-width: 37ch; font-size: clamp(16px,1.25vw,22px); line-height: 1.55; color: #c1c0bf; margin-bottom: 31px }
+.action { background: var(--orange); color: var(--night); width: fit-content; padding: 12px 19px; border-radius: 3px }
+.action:hover { background: var(--chalk); color: var(--night) }
+.action:hover span { transform: translateX(4px) }
+.action span { transition: transform .2s }
+.replay { margin: 0 var(--gutter); padding: 30px 0 38px; border-top: 1px solid #464447; justify-content: space-between; gap: 22px; flex-wrap: wrap }
+h2 { margin: 0 0 6px; font-size: 22px; font-weight: 500; letter-spacing: -.045em }
+.record a,legend,.observation span { color: #b5b4b5 }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 6px }
+legend { padding: 0 0 4px }
+button { background: transparent; color: var(--chalk); font: 16px var(--mono); cursor: pointer; border: 0; border-bottom: 2px solid #444549; min-width: 34px; padding: 7px 5px }
+button[aria-pressed=true],button:hover { border-color: var(--orange); color: var(--orange) }
+.observation { display: grid; gap: 5px; min-width: 270px }
+.observation strong { font-size: 22px; letter-spacing: -.045em; font-weight: 500; font-variant-numeric: tabular-nums }
+#labs { background: var(--chalk); color: var(--night); padding: 80px var(--gutter) 110px }
+#labs p { color: #97451c; margin-bottom: 30px }
+#labs a { display: grid; grid-template-columns: 1fr 1.2fr auto; align-items: center; padding: 26px 0; border-top: 1px solid #bfbcb5; gap: 16px }
+#labs a:hover { color: #97451c }
+#labs a span:first-child { font-size: clamp(26px,3.3vw,64px); line-height: 1.05; letter-spacing: -.06em }
+@media(max-width: 900px) {
+  .stage { flex-direction: column; align-items: stretch }
+  .lead { margin: 50px var(--gutter) 0 }
+  canvas { position: relative; width: 100%; right: auto; height: 53vw; margin-top: -4vw }
+  h1 { font-size: 11vw }
+  header { height: 68px }
+  .replay { display: grid; grid-template-columns: auto auto }
+  .record,.observation { grid-column: 1 / -1 }
+  #labs a { grid-template-columns: 1fr auto }
+  #labs a span:nth-child(2) { grid-row: 2; grid-column: span 2 }
+}
+@media(max-width: 630px) {
+  nav { display: none }
+  .enter { gap: 9px }
+  .lead { margin-top: 37px }
+  h1 { font-size: 13vw; margin: 20px 0 }
+  .replay { gap: 18px 8px; padding-top: 20px }
+  .observation { min-width: 0 }
+  .brand { font-size: 21px }
+  #labs { padding-block: 48px }
+}
+.key { position: absolute; right: var(--gutter); bottom: 12px; color: #b5b4b5; font: 11px/1.5 var(--mono); display: flex; gap: 15px; align-items: center }
+#motion { font: inherit; flex: none; min-height: 32px }
+.rerun { padding-block: 9px }
+@media (max-width: 1150px) {
+  .replay { display: grid; grid-template-columns: 1fr auto auto }
+  .observation { grid-column: 1 / 3 }
+}
+@media (max-width: 900px) {
+  .stage { padding-bottom: 48px }
+  .lead { order: -1 }
+  canvas { height: 43vw; margin-top: 0 }
+  .key { left: var(--gutter); justify-content: space-between }
+}
+@media (max-width: 660px) {
+  .replay { grid-template-columns: 1fr auto }
+  .observation,.record { grid-column: 1 / -1 }
+  .key { font-size: 10px }
+  canvas { height: 60vw }
+}
+@media (prefers-reduced-motion: reduce) { #motion { display: none } }

@@ -43,7 +43,14 @@ const element = (tag, value) => {
   return node;
 };
 
+const previewSQL = {
+  feed: "SELECT id, created, cents, customer FROM orders\nWHERE tenant = ? ORDER BY created DESC, id DESC LIMIT 50",
+  queue: "SELECT id, created, customer FROM orders\nWHERE tenant = ? AND status = 'pending'\nORDER BY created, id LIMIT 50",
+  revenue: "SELECT status, sum(cents) FROM orders\nWHERE tenant = ? GROUP BY status ORDER BY status"
+};
+
 function describe() {
+  text("query-preview", previewSQL[byId("scenario").value]);
   text("description", scenarios[byId("scenario").value][1]);
   text("strategy-note", strategies[byId("strategy").value][1]);
   text("intro-strategy", strategies[byId("strategy").value][0]);
@@ -416,7 +423,10 @@ function selectLab(form) {
   else if (form !== indexes) checkPostgres(form === pool ? "pool-availability" : "availability");
 }
 for (const [form, lab] of labs) {
-  byId(lab.nav).onclick = () => selectLab(form);
+  byId(lab.nav).onclick = () => {
+    selectLab(form);
+    history.replaceState(null, "", form === indexes ? "/lab" : "/lab#" + lab.nav);
+  };
   form.onsubmit = event => {
     event.preventDefault();
     execute();
@@ -434,6 +444,8 @@ if (pool.elements.namedItem("mode")) {
 updateDemand();
 text("total", runs.length);
 describe();
+if (location.hash === "#transactions") selectLab(inventory);
+if (location.hash === "#pools") selectLab(pool);
 if (location.hash.startsWith("#settings=")) {
   try {
     if (location.hash.length > 1024) throw new Error();

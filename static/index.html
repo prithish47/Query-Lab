@@ -5,31 +5,34 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Index lab · QueryLab</title>
   <link rel="icon" href="/static/icon.svg">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/type.css">
   <link rel="stylesheet" href="/static/inventory.css">
   <link rel="stylesheet" href="/static/pool.css">
+  <link rel="stylesheet" href="/static/style.css">
   <script defer src="/static/inventory.js"></script>
   <script defer src="/static/pool.js"></script>
   <script defer src="/static/app.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to investigation</a>
-  <aside class="rail">
-    <div class="brand"><img src="/static/icon.svg" width="31" height="31" alt="">QueryLab</div>
+  <header class="rail">
+    <a href="/" class="brand"><img src="/static/icon.svg" width="31" height="31" alt="">QueryLab</a>
     <nav aria-label="Investigations">
       <button id="indexes" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/></svg>Indexes</button>
       <button id="transactions" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4m5 6H4m4-4-4 4 4 4"/></svg>Transactions</button>
       <button id="pools" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5v12H4zm6 6h5m0-6h5m-5 6h5m-5 6h5m-5-12v12"/></svg>Pools</button>
     </nav>
     <button id="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v6l4 2"/></svg>History <span id="total">0</span></button>
-  </aside>
+  </header>
   <main id="main" tabindex="-1">
+    <div class="mast">
     <div class="toolbar"><span id="engine">SQLite</span>
       <button id="export" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v5h16v-5"/></svg>Export JSON</button>
     </div>
     <header class="title">
       <h1>Index lab</h1><p id="subtitle">Measure how one index changes read speed, write cost and storage.</p>
     </header>
+    </div>
     <div class="workspace">
       <form id="pool" class="panel" hidden>
         <div class="line"><h2>Run settings</h2><button type="reset" class="link">Reset</button></div>
@@ -112,19 +115,20 @@
           <button id="cancel-run" type="button" hidden>Cancel run</button>
         </div>
         <section id="intro" class="panel empty">
-          <div class="section-label">Before execution</div>
+          <div class="section-label">Experiment design</div>
           <h2>Would you keep this index?</h2>
-          <p>Run the experiment to compare two copies of the same orders database. QueryLab verifies that both return identical rows before comparing speed.</p>
+          <p>Compare the same query on two copies of the orders table. Both must return identical rows.</p>
           <div class="plans">
             <div><h3>Baseline</h3><strong>Primary key only</strong><p>The table starts with its order ID key and no secondary index.</p></div>
             <div><h3>Candidate</h3><strong id="intro-strategy"></strong><p id="intro-prompt"></p></div>
           </div>
-          <h3>Try changing one assumption</h3>
+          <pre id="query-preview"></pre>
+          <h3>Test the effect of tenant share</h3>
           <p>Choose Tenant only and start at 10% tenant share. Repeat at 90%. Compare the full-scan steps and sort operations, then check whether the index still saves time.</p>
         </section>
         <section id="pool-lab" hidden>
           <div id="pool-preview" class="panel empty">
-            <div class="section-label">Before execution</div>
+            <div class="section-label">Experiment design</div>
             <h2>Where does a request spend its time?</h2>
             <p>Compare a single shared PostgreSQL connection with a larger pool. Use closed loop to measure wait time or paced arrivals to expose missed demand.</p>
             <div class="plans">
@@ -160,7 +164,7 @@
         </section>
         <section id="race" hidden>
           <div id="preview" class="panel empty">
-            <div class="section-label">Before execution</div>
+            <div class="section-label">Experiment design</div>
             <h2>Can two buyers reserve the last unit?</h2>
             <p>Both sessions read the same stock before either updates it. Compare two ways of writing the new balance under PostgreSQL Read Committed.</p>
             <div class="plans">
@@ -179,7 +183,7 @@ WHERE stock &gt;= :qty</pre><p>Let PostgreSQL check the current balance as it up
             </div>
             <div class="panel evidence">
               <h2>Session timeline</h2>
-              <p>Elapsed time from each trial’s start. Dots mark recorded events. The striped interval spans B’s UPDATE request through its response, including lock wait and client overhead.</p>
+              <p>Elapsed time from each trial’s start. Markers show recorded events. The striped interval spans B’s UPDATE request through its response, including lock wait and client overhead.</p>
               <div id="timelines"></div>
             </div>
             <div class="panel evidence">

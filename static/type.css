@@ -1,0 +1,26 @@
+@font-face {
+  font-family: Space;
+  src: url("/static/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url("/static/fonts/ibm-plex-mono.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --mono: Plex, monospace;
+  --orange: #ff925a;
+  --night: #0c0d10;
+  --chalk: #f6f3eb;
+}
+* { box-sizing: border-box }
+body { margin: 0; font-family: Space, sans-serif }
+a { color: inherit; text-decoration: none }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 650; letter-spacing: -.065em }
+.brand img { width: 36px }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
+}

@@ -127,7 +127,8 @@ func routes(execute func(context.Context, Config) (Report, error)) http.Handler 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", l.health)
 	mux.HandleFunc("POST /api/run", l.run)
-	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) { http.ServeFileFS(w, r, assets, "static/index.html") })
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) { http.ServeFileFS(w, r, assets, "static/home.html") })
+	mux.HandleFunc("GET /lab", func(w http.ResponseWriter, r *http.Request) { http.ServeFileFS(w, r, assets, "static/index.html") })
 	mux.Handle("GET /static/", http.FileServerFS(assets))
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
