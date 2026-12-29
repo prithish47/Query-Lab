@@ -1,0 +1,4895 @@
+[
+  {
+    "baseline": {
+      "acquire_ms": {
+        "max": 259.4612,
+        "p50": 226.1875,
+        "p95": 245.5739
+      },
+      "completed": 96,
+      "pool_size": 1,
+      "service_ms": {
+        "max": 47.07400000000001,
+        "p50": 32.12819999999999,
+        "p95": 44.32599999999999
+      },
+      "throughput": 30.271884088955826,
+      "total_ms": {
+        "max": 292.1683,
+        "p50": 259.4368,
+        "p95": 287.5221
+      },
+      "trials": [
+        {
+          "elapsed_ms": 1079.5821,
+          "throughput": 29.641099088249053,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 0.0018,
+              "service_ms": 32.3906,
+              "total_ms": 32.3924,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 221.2339,
+              "service_ms": 34.0934,
+              "total_ms": 255.3273,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 229.967,
+              "service_ms": 32.268099999999976,
+              "total_ms": 262.2351,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 241.1853,
+              "service_ms": 32.904799999999994,
+              "total_ms": 274.0901,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 190.0674,
+              "service_ms": 31.953900000000004,
+              "total_ms": 222.0213,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 229.7637,
+              "service_ms": 33.10069999999999,
+              "total_ms": 262.8644,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 229.0168,
+              "service_ms": 44.6361,
+              "total_ms": 273.6529,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 245.5739,
+              "service_ms": 41.948200000000014,
+              "total_ms": 287.5221,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 222.0302,
+              "service_ms": 31.54819999999998,
+              "total_ms": 253.5784,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 231.3238,
+              "service_ms": 32.73079999999999,
+              "total_ms": 264.0546,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 240.9228,
+              "service_ms": 32.53190000000001,
+              "total_ms": 273.4547,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 254.9826,
+              "service_ms": 33.452,
+              "total_ms": 288.4346,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 158.8046,
+              "service_ms": 31.25710000000001,
+              "total_ms": 190.0617,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 230.2643,
+              "service_ms": 31.44659999999999,
+              "total_ms": 261.7109,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 227.4078,
+              "service_ms": 34.706999999999994,
+              "total_ms": 262.1148,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 257.4603,
+              "service_ms": 32.75469999999996,
+              "total_ms": 290.215,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 127.0392,
+              "service_ms": 31.756400000000014,
+              "total_ms": 158.7956,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 227.488,
+              "service_ms": 34.03059999999999,
+              "total_ms": 261.5186,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 226.1875,
+              "service_ms": 32.66539999999998,
+              "total_ms": 258.8529,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 259.4612,
+              "service_ms": 32.70709999999997,
+              "total_ms": 292.1683,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 95.4245,
+              "service_ms": 31.605500000000006,
+              "total_ms": 127.03,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 225.9545,
+              "service_ms": 33.28879999999998,
+              "total_ms": 259.2433,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 227.5339,
+              "service_ms": 32.679400000000015,
+              "total_ms": 260.2133,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 245.0577,
+              "service_ms": 47.07400000000001,
+              "total_ms": 292.1317,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 32.3691,
+              "service_ms": 31.406,
+              "total_ms": 63.7751,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 223.932,
+              "service_ms": 32.202799999999996,
+              "total_ms": 256.1348,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 230.0211,
+              "service_ms": 32.84230000000002,
+              "total_ms": 262.8634,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 241.2483,
+              "service_ms": 32.43429999999998,
+              "total_ms": 273.6826,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 63.7853,
+              "service_ms": 31.631000000000007,
+              "total_ms": 95.4163,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 224.5019,
+              "service_ms": 33.0565,
+              "total_ms": 257.5584,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 229.8078,
+              "service_ms": 31.019900000000007,
+              "total_ms": 260.8277,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 242.665,
+              "service_ms": 33.6686,
+              "total_ms": 276.3336,
+              "checksum": 500500
+            }
+          ]
+        },
+        {
+          "elapsed_ms": 1050.557,
+          "throughput": 30.460032154371444,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 205.8636,
+              "service_ms": 31.80110000000002,
+              "total_ms": 237.6647,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 221.9785,
+              "service_ms": 31.66130000000001,
+              "total_ms": 253.6398,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 221.9342,
+              "service_ms": 32.86580000000001,
+              "total_ms": 254.8,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 240.5982,
+              "service_ms": 31.954500000000024,
+              "total_ms": 272.5527,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 0.0056,
+              "service_ms": 31.9163,
+              "total_ms": 31.9219,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 237.8166,
+              "service_ms": 31.60419999999999,
+              "total_ms": 269.4208,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 222.0704,
+              "service_ms": 32.0487,
+              "total_ms": 254.1191,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 224.9117,
+              "service_ms": 35.3922,
+              "total_ms": 260.3039,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 173.9729,
+              "service_ms": 31.90779999999998,
+              "total_ms": 205.8807,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 222.0276,
+              "service_ms": 31.754199999999997,
+              "total_ms": 253.7818,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 222.0885,
+              "service_ms": 31.504399999999976,
+              "total_ms": 253.5929,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 241.4563,
+              "service_ms": 31.969600000000014,
+              "total_ms": 273.4259,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 237.6157,
+              "service_ms": 31.92840000000001,
+              "total_ms": 269.5441,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 221.7077,
+              "service_ms": 31.971600000000024,
+              "total_ms": 253.6793,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 222.833,
+              "service_ms": 34.123200000000026,
+              "total_ms": 256.9562,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 238.4296,
+              "service_ms": 31.744500000000016,
+              "total_ms": 270.1741,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 31.9154,
+              "service_ms": 31.492099999999997,
+              "total_ms": 63.4075,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 237.9093,
+              "service_ms": 31.76849999999999,
+              "total_ms": 269.6778,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 222.3494,
+              "service_ms": 31.42859999999999,
+              "total_ms": 253.778,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 228.8756,
+              "service_ms": 44.32599999999999,
+              "total_ms": 273.2016,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 142.3913,
+              "service_ms": 31.578000000000003,
+              "total_ms": 173.9693,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 221.9477,
+              "service_ms": 31.991000000000014,
+              "total_ms": 253.9387,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 221.7119,
+              "service_ms": 32.12819999999999,
+              "total_ms": 253.8401,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 241.3439,
+              "service_ms": 31.620800000000003,
+              "total_ms": 272.9647,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 63.3975,
+              "service_ms": 33.1338,
+              "total_ms": 96.5313,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 236.5423,
+              "service_ms": 31.63839999999999,
+              "total_ms": 268.1807,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 222.139,
+              "service_ms": 31.3887,
+              "total_ms": 253.5277,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 241.811,
+              "service_ms": 31.19149999999999,
+              "total_ms": 273.0025,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 96.5404,
+              "service_ms": 45.878299999999996,
+              "total_ms": 142.4187,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 222.2991,
+              "service_ms": 31.22659999999999,
+              "total_ms": 253.5257,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 222.3023,
+              "service_ms": 31.400900000000007,
+              "total_ms": 253.7032,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 241.6029,
+              "service_ms": 31.856099999999998,
+              "total_ms": 273.459,
+              "checksum": 500500
+            }
+          ]
+        },
+        {
+          "elapsed_ms": 1057.0865,
+          "throughput": 30.271884088955826,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 222.1763,
+              "service_ms": 31.727599999999995,
+              "total_ms": 253.9039,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 227.8398,
+              "service_ms": 31.59700000000001,
+              "total_ms": 259.4368,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 235.2007,
+              "service_ms": 45.17409999999998,
+              "total_ms": 280.3748,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 230.639,
+              "service_ms": 32.6549,
+              "total_ms": 263.2939,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 159.3146,
+              "service_ms": 31.315399999999983,
+              "total_ms": 190.63,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 225.0865,
+              "service_ms": 33.97739999999999,
+              "total_ms": 259.0639,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 230.1609,
+              "service_ms": 32.74789999999999,
+              "total_ms": 262.9088,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 243.5708,
+              "service_ms": 32.94750000000002,
+              "total_ms": 276.5183,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 190.6372,
+              "service_ms": 31.555199999999985,
+              "total_ms": 222.1924,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 227.513,
+              "service_ms": 32.050100000000015,
+              "total_ms": 259.5631,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 230.8575,
+              "service_ms": 35.940000000000026,
+              "total_ms": 266.7975,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 240.5773,
+              "service_ms": 35.23819999999998,
+              "total_ms": 275.8155,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 31.8141,
+              "service_ms": 32.2599,
+              "total_ms": 64.074,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 221.6883,
+              "service_ms": 31.52019999999999,
+              "total_ms": 253.2085,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 229.9511,
+              "service_ms": 32.40899999999999,
+              "total_ms": 262.3601,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 245.5331,
+              "service_ms": 32.40469999999999,
+              "total_ms": 277.9378,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 127.9022,
+              "service_ms": 31.407200000000017,
+              "total_ms": 159.3094,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 222.9105,
+              "service_ms": 33.487599999999986,
+              "total_ms": 256.3981,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 230.7917,
+              "service_ms": 33.346000000000004,
+              "total_ms": 264.1377,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 242.8084,
+              "service_ms": 33.51260000000002,
+              "total_ms": 276.321,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 96.0168,
+              "service_ms": 31.8771,
+              "total_ms": 127.8939,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 221.9009,
+              "service_ms": 32.4135,
+              "total_ms": 254.3144,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 230.4087,
+              "service_ms": 33.87239999999997,
+              "total_ms": 264.2811,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 243.1088,
+              "service_ms": 33.047200000000004,
+              "total_ms": 276.156,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 64.0738,
+              "service_ms": 31.93509999999999,
+              "total_ms": 96.0089,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 221.2741,
+              "service_ms": 32.5059,
+              "total_ms": 253.78,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 229.8597,
+              "service_ms": 32.96000000000001,
+              "total_ms": 262.8197,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 244.9731,
+              "service_ms": 32.010400000000004,
+              "total_ms": 276.9835,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0027,
+              "service_ms": 31.8201,
+              "total_ms": 31.8228,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 222.1475,
+              "service_ms": 31.802699999999987,
+              "total_ms": 253.9502,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 227.6358,
+              "service_ms": 33.828900000000004,
+              "total_ms": 261.4647,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 246.5492,
+              "service_ms": 31.3998,
+              "total_ms": 277.949,
+              "checksum": 500500
+            }
+          ]
+        }
+      ]
+    },
+    "candidate": {
+      "acquire_ms": {
+        "max": 115.2465,
+        "p50": 97.4749,
+        "p95": 112.4503
+      },
+      "completed": 96,
+      "pool_size": 2,
+      "service_ms": {
+        "max": 46.69000000000001,
+        "p50": 32.439400000000006,
+        "p95": 34.71919999999999
+      },
+      "throughput": 60.32072529640096,
+      "total_ms": {
+        "max": 149.4015,
+        "p50": 129.8554,
+        "p95": 147.0092
+      },
+      "trials": [
+        {
+          "elapsed_ms": 530.4976,
+          "throughput": 60.32072529640096,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 98.379,
+              "service_ms": 32.245699999999985,
+              "total_ms": 130.6247,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 99.7523,
+              "service_ms": 33.451199999999986,
+              "total_ms": 133.2035,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 98.7663,
+              "service_ms": 34.66589999999999,
+              "total_ms": 133.4322,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 99.59,
+              "service_ms": 32.8879,
+              "total_ms": 132.4779,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 98.3605,
+              "service_ms": 32.24860000000001,
+              "total_ms": 130.6091,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 99.7489,
+              "service_ms": 33.399799999999985,
+              "total_ms": 133.1487,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 98.6607,
+              "service_ms": 34.667199999999994,
+              "total_ms": 133.3279,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 99.7146,
+              "service_ms": 32.903199999999984,
+              "total_ms": 132.6178,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 65.1602,
+              "service_ms": 33.20179999999999,
+              "total_ms": 98.362,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 99.829,
+              "service_ms": 32.156099999999995,
+              "total_ms": 131.9851,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 98.5565,
+              "service_ms": 33.688199999999995,
+              "total_ms": 132.2447,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 100.5387,
+              "service_ms": 33.712500000000006,
+              "total_ms": 134.2512,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 65.1336,
+              "service_ms": 33.2088,
+              "total_ms": 98.3424,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 99.5874,
+              "service_ms": 32.439400000000006,
+              "total_ms": 132.0268,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 98.728,
+              "service_ms": 33.312799999999996,
+              "total_ms": 132.0408,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 100.7061,
+              "service_ms": 33.67469999999999,
+              "total_ms": 134.3808,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 33.1762,
+              "service_ms": 31.981,
+              "total_ms": 65.1572,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 98.8523,
+              "service_ms": 33.908,
+              "total_ms": 132.7603,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 98.6549,
+              "service_ms": 32.523799999999994,
+              "total_ms": 131.1787,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 100.4445,
+              "service_ms": 33.58449999999999,
+              "total_ms": 134.029,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 32.8167,
+              "service_ms": 32.3154,
+              "total_ms": 65.1321,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 98.7342,
+              "service_ms": 34.3291,
+              "total_ms": 133.0633,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 98.6399,
+              "service_ms": 32.06600000000002,
+              "total_ms": 130.7059,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 100.4549,
+              "service_ms": 33.7582,
+              "total_ms": 134.2131,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 0.0022,
+              "service_ms": 33.440599999999996,
+              "total_ms": 33.4428,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 97.4749,
+              "service_ms": 33.3582,
+              "total_ms": 130.8331,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 99.8396,
+              "service_ms": 32.98279999999998,
+              "total_ms": 132.8224,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 100.4442,
+              "service_ms": 32.268100000000004,
+              "total_ms": 132.7123,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0039,
+              "service_ms": 33.5267,
+              "total_ms": 33.5306,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 97.8328,
+              "service_ms": 33.214899999999986,
+              "total_ms": 131.0477,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 99.9263,
+              "service_ms": 32.78890000000001,
+              "total_ms": 132.7152,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 100.54,
+              "service_ms": 32.24039999999998,
+              "total_ms": 132.7804,
+              "checksum": 500500
+            }
+          ]
+        },
+        {
+          "elapsed_ms": 522.035,
+          "throughput": 61.29857193483196,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 110.1296,
+              "service_ms": 31.645899999999997,
+              "total_ms": 141.7755,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 95.4774,
+              "service_ms": 31.438000000000002,
+              "total_ms": 126.9154,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 95.0977,
+              "service_ms": 31.6704,
+              "total_ms": 126.7681,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 94.4707,
+              "service_ms": 32.0476,
+              "total_ms": 126.5183,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 78.4638,
+              "service_ms": 31.65939999999999,
+              "total_ms": 110.1232,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 94.987,
+              "service_ms": 32.1357,
+              "total_ms": 127.1227,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 94.9565,
+              "service_ms": 31.580399999999997,
+              "total_ms": 126.5369,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 94.6892,
+              "service_ms": 31.453199999999995,
+              "total_ms": 126.1424,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 94.2088,
+              "service_ms": 31.744100000000003,
+              "total_ms": 125.9529,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 95.3743,
+              "service_ms": 31.602999999999994,
+              "total_ms": 126.9773,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 95.2582,
+              "service_ms": 31.6032,
+              "total_ms": 126.8614,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 94.3677,
+              "service_ms": 31.485500000000002,
+              "total_ms": 125.8532,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 62.5616,
+              "service_ms": 31.644999999999996,
+              "total_ms": 94.2066,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 94.6098,
+              "service_ms": 32.49979999999999,
+              "total_ms": 127.1096,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 94.9156,
+              "service_ms": 31.9503,
+              "total_ms": 126.8659,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 94.5989,
+              "service_ms": 31.370900000000006,
+              "total_ms": 125.9698,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 46.656,
+              "service_ms": 31.804300000000005,
+              "total_ms": 78.4603,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 94.5612,
+              "service_ms": 32.081100000000006,
+              "total_ms": 126.6423,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 95.2045,
+              "service_ms": 31.8733,
+              "total_ms": 127.0778,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 94.9772,
+              "service_ms": 31.311000000000007,
+              "total_ms": 126.2882,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 30.6423,
+              "service_ms": 31.916200000000003,
+              "total_ms": 62.5585,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 94.6263,
+              "service_ms": 31.627499999999998,
+              "total_ms": 126.2538,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 95.5961,
+              "service_ms": 31.80959999999999,
+              "total_ms": 127.4057,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 95.175,
+              "service_ms": 31.3857,
+              "total_ms": 126.5607,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 0.0041,
+              "service_ms": 46.6627,
+              "total_ms": 46.6668,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 95.1466,
+              "service_ms": 31.220099999999988,
+              "total_ms": 126.3667,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 95.693,
+              "service_ms": 31.588800000000006,
+              "total_ms": 127.2818,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 95.179,
+              "service_ms": 31.678299999999993,
+              "total_ms": 126.8573,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0067,
+              "service_ms": 30.6413,
+              "total_ms": 30.648,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 95.3419,
+              "service_ms": 31.204400000000007,
+              "total_ms": 126.5463,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 95.7684,
+              "service_ms": 31.441699999999997,
+              "total_ms": 127.2101,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 95.4212,
+              "service_ms": 31.578599999999994,
+              "total_ms": 126.9998,
+              "checksum": 500500
+            }
+          ]
+        },
+        {
+          "elapsed_ms": 542.0969,
+          "throughput": 59.03003688086023,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 99.9038,
+              "service_ms": 32.304500000000004,
+              "total_ms": 132.2083,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 97.5723,
+              "service_ms": 34.158,
+              "total_ms": 131.7303,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 115.2465,
+              "service_ms": 32.86449999999999,
+              "total_ms": 148.111,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 96.5457,
+              "service_ms": 32.5792,
+              "total_ms": 129.1249,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 99.8244,
+              "service_ms": 32.25030000000001,
+              "total_ms": 132.0747,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 97.6924,
+              "service_ms": 34.138099999999994,
+              "total_ms": 131.8305,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 115.1079,
+              "service_ms": 32.791,
+              "total_ms": 147.8989,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 96.7768,
+              "service_ms": 33.071100000000015,
+              "total_ms": 129.8479,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 66.8092,
+              "service_ms": 33.0056,
+              "total_ms": 99.8148,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 98.1007,
+              "service_ms": 31.85260000000001,
+              "total_ms": 129.9533,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 102.9104,
+              "service_ms": 46.4911,
+              "total_ms": 149.4015,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 96.793,
+              "service_ms": 32.628299999999996,
+              "total_ms": 129.4213,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 66.6084,
+              "service_ms": 33.289500000000004,
+              "total_ms": 99.8979,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 98.0403,
+              "service_ms": 31.8151,
+              "total_ms": 129.8554,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 102.5559,
+              "service_ms": 46.69000000000001,
+              "total_ms": 149.2459,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 96.8224,
+              "service_ms": 32.754000000000005,
+              "total_ms": 129.5764,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 32.2471,
+              "service_ms": 34.3506,
+              "total_ms": 66.5977,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 99.1872,
+              "service_ms": 32.145499999999984,
+              "total_ms": 131.3327,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 100.0261,
+              "service_ms": 34.71919999999999,
+              "total_ms": 134.7453,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 112.094,
+              "service_ms": 31.046400000000006,
+              "total_ms": 143.1404,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 32.0759,
+              "service_ms": 34.736700000000006,
+              "total_ms": 66.8126,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 99.1326,
+              "service_ms": 31.968199999999996,
+              "total_ms": 131.1008,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 99.8548,
+              "service_ms": 34.532600000000016,
+              "total_ms": 134.3874,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 112.4503,
+              "service_ms": 31.213899999999995,
+              "total_ms": 143.6642,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 0.0015,
+              "service_ms": 32.2056,
+              "total_ms": 32.2071,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 100.0298,
+              "service_ms": 33.6763,
+              "total_ms": 133.7061,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 98.1619,
+              "service_ms": 33.8227,
+              "total_ms": 131.9846,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 114.0688,
+              "service_ms": 32.9404,
+              "total_ms": 147.0092,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0037,
+              "service_ms": 32.6528,
+              "total_ms": 32.6565,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 99.9735,
+              "service_ms": 33.7089,
+              "total_ms": 133.6824,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 98.0355,
+              "service_ms": 33.99130000000001,
+              "total_ms": 132.0268,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 114.107,
+              "service_ms": 32.67660000000001,
+              "total_ms": 146.7836,
+              "checksum": 500500
+            }
+          ]
+        }
+      ]
+    },
+    "checksum": 500500,
+    "config": {
+      "scenario": "pool",
+      "workers": 8,
+      "pool_size": 2,
+      "work_ms": 30
+    },
+    "created_at": "2026-12-29T07:36:59.999073Z",
+    "operations_per_worker": 4,
+    "postgres": "16.2",
+    "rounds": 3,
+    "sql": "SELECT (SELECT sum(i) FROM generate_series(1, 1000) AS g(i))\nFROM pg_sleep($1::double precision / 1000.0)",
+    "verified": true
+  },
+  {
+    "baseline": {
+      "acquire_ms": {
+        "max": 262.2573,
+        "p50": 229.9222,
+        "p95": 234.3078
+      },
+      "completed": 96,
+      "pool_size": 1,
+      "service_ms": {
+        "max": 56.04049999999998,
+        "p50": 32.87390000000002,
+        "p95": 34.674499999999995
+      },
+      "throughput": 30.319272360202813,
+      "total_ms": {
+        "max": 295.7234,
+        "p50": 262.572,
+        "p95": 268.497
+      },
+      "trials": [
+        {
+          "elapsed_ms": 1044.1354,
+          "throughput": 30.647366232387107,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 195.2398,
+              "service_ms": 32.09530000000001,
+              "total_ms": 227.3351,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 229.5015,
+              "service_ms": 33.07050000000001,
+              "total_ms": 262.572,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 230.2591,
+              "service_ms": 32.51420000000002,
+              "total_ms": 262.7733,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 226.9877,
+              "service_ms": 32.242500000000035,
+              "total_ms": 259.2302,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 227.3372,
+              "service_ms": 31.828399999999988,
+              "total_ms": 259.1656,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 230.7499,
+              "service_ms": 31.717099999999988,
+              "total_ms": 262.467,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 231.0539,
+              "service_ms": 32.78030000000001,
+              "total_ms": 263.8342,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 226.4494,
+              "service_ms": 32.13239999999999,
+              "total_ms": 258.5818,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 163.2888,
+              "service_ms": 31.945899999999995,
+              "total_ms": 195.2347,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 228.6001,
+              "service_ms": 32.97739999999999,
+              "total_ms": 261.5775,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 230.1031,
+              "service_ms": 33.240699999999975,
+              "total_ms": 263.3438,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 226.8445,
+              "service_ms": 32.6602,
+              "total_ms": 259.5047,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 36.8148,
+              "service_ms": 32.0294,
+              "total_ms": 68.8442,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 222.3991,
+              "service_ms": 32.043000000000006,
+              "total_ms": 254.4421,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 229.9049,
+              "service_ms": 33.03430000000003,
+              "total_ms": 262.9392,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 232.0509,
+              "service_ms": 32.63749999999999,
+              "total_ms": 264.6884,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 131.8165,
+              "service_ms": 31.458,
+              "total_ms": 163.2745,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 227.5,
+              "service_ms": 33.050099999999986,
+              "total_ms": 260.5501,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 228.6782,
+              "service_ms": 34.40280000000001,
+              "total_ms": 263.081,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 228.0966,
+              "service_ms": 31.987899999999996,
+              "total_ms": 260.0845,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 100.3866,
+              "service_ms": 31.422399999999996,
+              "total_ms": 131.809,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 225.3233,
+              "service_ms": 33.63219999999998,
+              "total_ms": 258.9555,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 228.0189,
+              "service_ms": 33.70860000000002,
+              "total_ms": 261.7275,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 229.5978,
+              "service_ms": 32.90269999999998,
+              "total_ms": 262.5005,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 68.8444,
+              "service_ms": 31.5347,
+              "total_ms": 100.3791,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 222.9114,
+              "service_ms": 33.83200000000002,
+              "total_ms": 256.7434,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 229.1118,
+              "service_ms": 32.52770000000001,
+              "total_ms": 261.6395,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 232.1572,
+              "service_ms": 31.161200000000008,
+              "total_ms": 263.3184,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0019,
+              "service_ms": 36.8343,
+              "total_ms": 36.8362,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 222.4117,
+              "service_ms": 32.034099999999995,
+              "total_ms": 254.4458,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 230.4283,
+              "service_ms": 31.51939999999999,
+              "total_ms": 261.9477,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 232.3413,
+              "service_ms": 32.745299999999986,
+              "total_ms": 265.0866,
+              "checksum": 500500
+            }
+          ]
+        },
+        {
+          "elapsed_ms": 1100.5275,
+          "throughput": 29.07696536433665,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 243.2545,
+              "service_ms": 34.07009999999997,
+              "total_ms": 277.3246,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 231.6668,
+              "service_ms": 32.87390000000002,
+              "total_ms": 264.5407,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 231.0017,
+              "service_ms": 33.45840000000001,
+              "total_ms": 264.4601,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 262.2573,
+              "service_ms": 31.736199999999997,
+              "total_ms": 293.9935,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 210.4516,
+              "service_ms": 32.79329999999999,
+              "total_ms": 243.2449,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 232.3568,
+              "service_ms": 33.378799999999984,
+              "total_ms": 265.7356,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 231.0464,
+              "service_ms": 32.825199999999995,
+              "total_ms": 263.8716,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 255.6597,
+              "service_ms": 40.06370000000004,
+              "total_ms": 295.7234,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 176.8841,
+              "service_ms": 33.54130000000001,
+              "total_ms": 210.4254,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 232.0994,
+              "service_ms": 33.04669999999999,
+              "total_ms": 265.1461,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 231.6639,
+              "service_ms": 32.7749,
+              "total_ms": 264.4388,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 232.4408,
+              "service_ms": 56.04049999999998,
+              "total_ms": 288.4813,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 142.6842,
+              "service_ms": 34.189400000000006,
+              "total_ms": 176.8736,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 234.3078,
+              "service_ms": 31.331099999999992,
+              "total_ms": 265.6389,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 232.9044,
+              "service_ms": 31.7543,
+              "total_ms": 264.6587,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 231.08,
+              "service_ms": 34.190500000000014,
+              "total_ms": 265.2705,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 110.2045,
+              "service_ms": 32.470200000000006,
+              "total_ms": 142.6747,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 234.473,
+              "service_ms": 34.024,
+              "total_ms": 268.497,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 230.8869,
+              "service_ms": 33.345200000000006,
+              "total_ms": 264.2321,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 229.9222,
+              "service_ms": 32.91569999999999,
+              "total_ms": 262.8379,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 77.4577,
+              "service_ms": 32.7371,
+              "total_ms": 110.1948,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 233.3201,
+              "service_ms": 33.6215,
+              "total_ms": 266.9416,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 231.1703,
+              "service_ms": 33.7389,
+              "total_ms": 264.9092,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 230.0072,
+              "service_ms": 33.26479999999998,
+              "total_ms": 263.272,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 45.1691,
+              "service_ms": 32.286,
+              "total_ms": 77.4551,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 233.4178,
+              "service_ms": 32.61020000000002,
+              "total_ms": 266.028,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 232.4022,
+              "service_ms": 32.41500000000002,
+              "total_ms": 264.8172,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 230.0605,
+              "service_ms": 33.68490000000003,
+              "total_ms": 263.7454,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0033,
+              "service_ms": 45.3413,
+              "total_ms": 45.3446,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 232.1825,
+              "service_ms": 33.5136,
+              "total_ms": 265.6961,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 231.0624,
+              "service_ms": 33.950200000000024,
+              "total_ms": 265.0126,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 230.4799,
+              "service_ms": 31.996100000000013,
+              "total_ms": 262.476,
+              "checksum": 500500
+            }
+          ]
+        },
+        {
+          "elapsed_ms": 1055.4343,
+          "throughput": 30.319272360202813,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 228.2589,
+              "service_ms": 33.752399999999994,
+              "total_ms": 262.0113,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 227.8194,
+              "service_ms": 33.286100000000005,
+              "total_ms": 261.1055,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 231.8664,
+              "service_ms": 33.66379999999998,
+              "total_ms": 265.5302,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 233.1224,
+              "service_ms": 33.46369999999999,
+              "total_ms": 266.5861,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 195.1175,
+              "service_ms": 33.121399999999994,
+              "total_ms": 228.2389,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 229.1601,
+              "service_ms": 32.415700000000015,
+              "total_ms": 261.5758,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 231.9372,
+              "service_ms": 33.21700000000001,
+              "total_ms": 265.1542,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 233.4463,
+              "service_ms": 33.343999999999994,
+              "total_ms": 266.7903,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 162.7834,
+              "service_ms": 32.31960000000001,
+              "total_ms": 195.103,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 228.0296,
+              "service_ms": 34.25489999999999,
+              "total_ms": 262.2845,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 232.6538,
+              "service_ms": 31.69810000000001,
+              "total_ms": 264.3519,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 233.7158,
+              "service_ms": 32.952999999999975,
+              "total_ms": 266.6688,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 129.6581,
+              "service_ms": 33.11200000000002,
+              "total_ms": 162.7701,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 227.7771,
+              "service_ms": 32.5703,
+              "total_ms": 260.3474,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 233.3084,
+              "service_ms": 33.59989999999999,
+              "total_ms": 266.9083,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 232.7741,
+              "service_ms": 32.64610000000002,
+              "total_ms": 265.4202,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 96.9743,
+              "service_ms": 32.67259999999999,
+              "total_ms": 129.6469,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 228.6032,
+              "service_ms": 32.28400000000002,
+              "total_ms": 260.8872,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 232.4269,
+              "service_ms": 33.452499999999986,
+              "total_ms": 265.8794,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 232.0819,
+              "service_ms": 34.29560000000001,
+              "total_ms": 266.3775,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 65.9835,
+              "service_ms": 30.98089999999999,
+              "total_ms": 96.9644,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 228.5496,
+              "service_ms": 32.72370000000001,
+              "total_ms": 261.2733,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 232.3599,
+              "service_ms": 32.34959999999998,
+              "total_ms": 264.7095,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 232.3158,
+              "service_ms": 33.2225,
+              "total_ms": 265.5383,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 32.2675,
+              "service_ms": 33.707899999999995,
+              "total_ms": 65.9754,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 227.0365,
+              "service_ms": 32.4923,
+              "total_ms": 259.5288,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 230.4064,
+              "service_ms": 34.674499999999995,
+              "total_ms": 265.0809,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 230.9908,
+              "service_ms": 33.67999999999998,
+              "total_ms": 264.6708,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0024,
+              "service_ms": 32.4219,
+              "total_ms": 32.4243,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 229.7856,
+              "service_ms": 30.95980000000003,
+              "total_ms": 260.7454,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 230.1403,
+              "service_ms": 32.756699999999995,
+              "total_ms": 262.897,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 232.7739,
+              "service_ms": 32.8912,
+              "total_ms": 265.6651,
+              "checksum": 500500
+            }
+          ]
+        }
+      ]
+    },
+    "candidate": {
+      "acquire_ms": {
+        "max": 35.0403,
+        "p50": 32.8858,
+        "p95": 34.4989
+      },
+      "completed": 96,
+      "pool_size": 4,
+      "service_ms": {
+        "max": 35.274499999999996,
+        "p50": 33.048100000000005,
+        "p95": 34.661699999999996
+      },
+      "throughput": 120.34730728541228,
+      "total_ms": {
+        "max": 68.0391,
+        "p50": 65.982,
+        "p95": 67.5775
+      },
+      "trials": [
+        {
+          "elapsed_ms": 265.9103,
+          "throughput": 120.34133314880995,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 33.5279,
+              "service_ms": 34.283500000000004,
+              "total_ms": 67.8114,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 32.9513,
+              "service_ms": 32.5844,
+              "total_ms": 65.5357,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 33.4682,
+              "service_ms": 32.07999999999999,
+              "total_ms": 65.5482,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 34.4749,
+              "service_ms": 32.268499999999996,
+              "total_ms": 66.7434,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 0.0006,
+              "service_ms": 33.7286,
+              "total_ms": 33.7292,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 33.9884,
+              "service_ms": 32.9003,
+              "total_ms": 66.8887,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 32.6227,
+              "service_ms": 33.7807,
+              "total_ms": 66.4034,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 32.0893,
+              "service_ms": 34.34799999999999,
+              "total_ms": 66.4373,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 0.0052,
+              "service_ms": 33.9768,
+              "total_ms": 33.982,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 34.0647,
+              "service_ms": 32.85379999999999,
+              "total_ms": 66.9185,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 32.6765,
+              "service_ms": 33.35230000000001,
+              "total_ms": 66.0288,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 32.1901,
+              "service_ms": 34.2906,
+              "total_ms": 66.4807,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 33.8924,
+              "service_ms": 33.8336,
+              "total_ms": 67.726,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 33.0821,
+              "service_ms": 32.7606,
+              "total_ms": 65.8427,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 33.3688,
+              "service_ms": 31.9797,
+              "total_ms": 65.3485,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 34.4616,
+              "service_ms": 32.4766,
+              "total_ms": 66.9382,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 33.7866,
+              "service_ms": 33.947300000000006,
+              "total_ms": 67.7339,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 32.948,
+              "service_ms": 32.596,
+              "total_ms": 65.544,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 33.6418,
+              "service_ms": 32.00229999999999,
+              "total_ms": 65.6441,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 34.4989,
+              "service_ms": 32.4505,
+              "total_ms": 66.9494,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 0.0019,
+              "service_ms": 33.7704,
+              "total_ms": 33.7723,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 34.1551,
+              "service_ms": 32.9428,
+              "total_ms": 67.0979,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 32.5947,
+              "service_ms": 33.2941,
+              "total_ms": 65.8888,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 32.053,
+              "service_ms": 34.441500000000005,
+              "total_ms": 66.4945,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 33.9893,
+              "service_ms": 34.049800000000005,
+              "total_ms": 68.0391,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 32.868,
+              "service_ms": 32.344500000000004,
+              "total_ms": 65.2125,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 33.6378,
+              "service_ms": 32.23010000000001,
+              "total_ms": 65.8679,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 34.3626,
+              "service_ms": 32.394000000000005,
+              "total_ms": 66.7566,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0255,
+              "service_ms": 33.7713,
+              "total_ms": 33.7968,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 33.9682,
+              "service_ms": 33.0538,
+              "total_ms": 67.022,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 32.5129,
+              "service_ms": 33.5988,
+              "total_ms": 66.1117,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 32.0214,
+              "service_ms": 34.661699999999996,
+              "total_ms": 66.6831,
+              "checksum": 500500
+            }
+          ]
+        },
+        {
+          "elapsed_ms": 265.8971,
+          "throughput": 120.34730728541228,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 35.0403,
+              "service_ms": 31.0445,
+              "total_ms": 66.0848,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 32.8002,
+              "service_ms": 33.2867,
+              "total_ms": 66.0869,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 33.2479,
+              "service_ms": 34.2175,
+              "total_ms": 67.4654,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 32.4441,
+              "service_ms": 33.53640000000001,
+              "total_ms": 65.9805,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 0.0024,
+              "service_ms": 35.274499999999996,
+              "total_ms": 35.2769,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 31.1829,
+              "service_ms": 32.6553,
+              "total_ms": 63.8382,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 33.3058,
+              "service_ms": 33.2293,
+              "total_ms": 66.5351,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 34.3422,
+              "service_ms": 32.32,
+              "total_ms": 66.6622,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 34.8207,
+              "service_ms": 31.161299999999997,
+              "total_ms": 65.982,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 32.8858,
+              "service_ms": 33.3014,
+              "total_ms": 66.1872,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 33.1037,
+              "service_ms": 34.4738,
+              "total_ms": 67.5775,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 32.5443,
+              "service_ms": 33.341699999999996,
+              "total_ms": 65.886,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 34.9309,
+              "service_ms": 31.286300000000004,
+              "total_ms": 66.2172,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 32.836,
+              "service_ms": 33.3096,
+              "total_ms": 66.1456,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 33.133,
+              "service_ms": 34.315099999999994,
+              "total_ms": 67.4481,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 32.59,
+              "service_ms": 33.24549999999999,
+              "total_ms": 65.8355,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 34.6191,
+              "service_ms": 31.588700000000003,
+              "total_ms": 66.2078,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 32.8387,
+              "service_ms": 33.3142,
+              "total_ms": 66.1529,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 33.0835,
+              "service_ms": 34.428799999999995,
+              "total_ms": 67.5123,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 32.5821,
+              "service_ms": 33.1917,
+              "total_ms": 65.7738,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 0.0019,
+              "service_ms": 34.9857,
+              "total_ms": 34.9876,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 31.2827,
+              "service_ms": 32.645700000000005,
+              "total_ms": 63.9284,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 33.3228,
+              "service_ms": 33.313500000000005,
+              "total_ms": 66.6363,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 34.4276,
+              "service_ms": 32.5274,
+              "total_ms": 66.955,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 0.0006,
+              "service_ms": 35.039500000000004,
+              "total_ms": 35.0401,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 31.2739,
+              "service_ms": 32.9598,
+              "total_ms": 64.2337,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 33.3173,
+              "service_ms": 33.0681,
+              "total_ms": 66.3854,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 34.4501,
+              "service_ms": 32.514199999999995,
+              "total_ms": 66.9643,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0041,
+              "service_ms": 34.8367,
+              "total_ms": 34.8408,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 31.3913,
+              "service_ms": 33.046099999999996,
+              "total_ms": 64.4374,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 33.3207,
+              "service_ms": 32.9041,
+              "total_ms": 66.2248,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 34.3871,
+              "service_ms": 32.6372,
+              "total_ms": 67.0243,
+              "checksum": 500500
+            }
+          ]
+        },
+        {
+          "elapsed_ms": 261.6349,
+          "throughput": 122.30784195839315,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 33.3219,
+              "service_ms": 33.6709,
+              "total_ms": 66.9928,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 32.0252,
+              "service_ms": 33.048100000000005,
+              "total_ms": 65.0733,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 32.8636,
+              "service_ms": 32.2203,
+              "total_ms": 65.0839,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 32.357,
+              "service_ms": 31.486200000000004,
+              "total_ms": 63.8432,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 33.2446,
+              "service_ms": 33.650200000000005,
+              "total_ms": 66.8948,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 32.0423,
+              "service_ms": 33.3711,
+              "total_ms": 65.4134,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 32.8978,
+              "service_ms": 32.1072,
+              "total_ms": 65.005,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 32.2289,
+              "service_ms": 31.471999999999994,
+              "total_ms": 63.7009,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 33.1576,
+              "service_ms": 33.38249999999999,
+              "total_ms": 66.5401,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 32.307,
+              "service_ms": 33.7641,
+              "total_ms": 66.0711,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 32.7229,
+              "service_ms": 32.43229999999999,
+              "total_ms": 65.1552,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 32.0635,
+              "service_ms": 31.180100000000003,
+              "total_ms": 63.2436,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 32.9925,
+              "service_ms": 33.5336,
+              "total_ms": 66.5261,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 32.1528,
+              "service_ms": 34.0514,
+              "total_ms": 66.2042,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 32.7174,
+              "service_ms": 32.09700000000001,
+              "total_ms": 64.8144,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 32.0994,
+              "service_ms": 31.387899999999995,
+              "total_ms": 63.4873,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 0.0011,
+              "service_ms": 33.0893,
+              "total_ms": 33.0904,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 33.7945,
+              "service_ms": 32.164500000000004,
+              "total_ms": 65.959,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 33.679,
+              "service_ms": 32.7157,
+              "total_ms": 66.3947,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 32.223,
+              "service_ms": 31.944500000000005,
+              "total_ms": 64.1675,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 0.0011,
+              "service_ms": 33.3799,
+              "total_ms": 33.381,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 33.4283,
+              "service_ms": 32.435399999999994,
+              "total_ms": 65.8637,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 33.7113,
+              "service_ms": 32.47299999999999,
+              "total_ms": 66.1843,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 32.1168,
+              "service_ms": 32.498999999999995,
+              "total_ms": 64.6158,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 0.0019,
+              "service_ms": 33.598,
+              "total_ms": 33.5999,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 33.6563,
+              "service_ms": 31.943699999999993,
+              "total_ms": 65.6,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 33.4708,
+              "service_ms": 33.12570000000001,
+              "total_ms": 66.5965,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 32.3305,
+              "service_ms": 31.866200000000006,
+              "total_ms": 64.1967,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0039,
+              "service_ms": 33.9138,
+              "total_ms": 33.9177,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 33.6759,
+              "service_ms": 31.664299999999997,
+              "total_ms": 65.3402,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 33.4219,
+              "service_ms": 32.788000000000004,
+              "total_ms": 66.2099,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 32.296,
+              "service_ms": 32.35960000000001,
+              "total_ms": 64.6556,
+              "checksum": 500500
+            }
+          ]
+        }
+      ]
+    },
+    "checksum": 500500,
+    "config": {
+      "scenario": "pool",
+      "workers": 8,
+      "pool_size": 4,
+      "work_ms": 30
+    },
+    "created_at": "2026-12-29T07:37:04.3366243Z",
+    "operations_per_worker": 4,
+    "postgres": "16.2",
+    "rounds": 3,
+    "sql": "SELECT (SELECT sum(i) FROM generate_series(1, 1000) AS g(i))\nFROM pg_sleep($1::double precision / 1000.0)",
+    "verified": true
+  },
+  {
+    "baseline": {
+      "acquire_ms": {
+        "max": 260.898,
+        "p50": 231.9623,
+        "p95": 252.7698
+      },
+      "completed": 96,
+      "pool_size": 1,
+      "service_ms": {
+        "max": 47.34499999999997,
+        "p50": 33.31229999999999,
+        "p95": 45.7458
+      },
+      "throughput": 29.11851609130147,
+      "total_ms": {
+        "max": 294.0554,
+        "p50": 265.4422,
+        "p95": 286.79
+      },
+      "trials": [
+        {
+          "elapsed_ms": 1073.5056,
+          "throughput": 29.808880363549108,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 234.9366,
+              "service_ms": 31.45830000000001,
+              "total_ms": 266.3949,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 229.3697,
+              "service_ms": 34.857200000000006,
+              "total_ms": 264.2269,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 225.0566,
+              "service_ms": 32.141399999999976,
+              "total_ms": 257.198,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 239.8853,
+              "service_ms": 45.7458,
+              "total_ms": 285.6311,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 171.5099,
+              "service_ms": 31.81450000000001,
+              "total_ms": 203.3244,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 226.0238,
+              "service_ms": 33.31229999999999,
+              "total_ms": 259.3361,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 228.2965,
+              "service_ms": 32.36269999999999,
+              "total_ms": 260.6592,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 234.4988,
+              "service_ms": 34.230199999999996,
+              "total_ms": 268.729,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 107.7807,
+              "service_ms": 31.9675,
+              "total_ms": 139.7482,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 222.4993,
+              "service_ms": 33.28489999999999,
+              "total_ms": 255.7842,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 230.9836,
+              "service_ms": 32.294400000000024,
+              "total_ms": 263.278,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 228.9991,
+              "service_ms": 33.5505,
+              "total_ms": 262.5496,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 44.0938,
+              "service_ms": 31.908199999999994,
+              "total_ms": 76.002,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 222.1819,
+              "service_ms": 31.232799999999997,
+              "total_ms": 253.4147,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 233.3729,
+              "service_ms": 31.400000000000006,
+              "total_ms": 264.7729,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 226.7946,
+              "service_ms": 33.57850000000002,
+              "total_ms": 260.3731,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 139.7568,
+              "service_ms": 31.745000000000005,
+              "total_ms": 171.5018,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 224.0412,
+              "service_ms": 33.7946,
+              "total_ms": 257.8358,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 229.4853,
+              "service_ms": 32.11959999999999,
+              "total_ms": 261.6049,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 230.4255,
+              "service_ms": 36.44290000000001,
+              "total_ms": 266.8684,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 203.3382,
+              "service_ms": 31.57499999999999,
+              "total_ms": 234.9132,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 227.7647,
+              "service_ms": 33.07779999999997,
+              "total_ms": 260.8425,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 227.5793,
+              "service_ms": 32.336900000000014,
+              "total_ms": 259.9162,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 236.4073,
+              "service_ms": 35.62280000000001,
+              "total_ms": 272.0301,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 76.0088,
+              "service_ms": 31.762200000000007,
+              "total_ms": 107.771,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 221.6665,
+              "service_ms": 32.79929999999999,
+              "total_ms": 254.4658,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 231.9623,
+              "service_ms": 32.30600000000001,
+              "total_ms": 264.2683,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 228.0647,
+              "service_ms": 33.231300000000005,
+              "total_ms": 261.296,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0014,
+              "service_ms": 44.108000000000004,
+              "total_ms": 44.1094,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 222.3278,
+              "service_ms": 31.7637,
+              "total_ms": 254.0915,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 232.4706,
+              "service_ms": 32.13010000000003,
+              "total_ms": 264.6007,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 225.0648,
+              "service_ms": 33.132600000000025,
+              "total_ms": 258.1974,
+              "checksum": 500500
+            }
+          ]
+        },
+        {
+          "elapsed_ms": 1098.9571,
+          "throughput": 29.11851609130147,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 233.5036,
+              "service_ms": 33.5754,
+              "total_ms": 267.079,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 246.2561,
+              "service_ms": 47.34499999999997,
+              "total_ms": 293.6011,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 235.8711,
+              "service_ms": 33.52799999999996,
+              "total_ms": 269.3991,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 234.8587,
+              "service_ms": 33.781000000000006,
+              "total_ms": 268.6397,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 199.5058,
+              "service_ms": 33.986999999999995,
+              "total_ms": 233.4928,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 245.5013,
+              "service_ms": 34.2637,
+              "total_ms": 279.765,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 248.7569,
+              "service_ms": 34.52200000000002,
+              "total_ms": 283.2789,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 234.7828,
+              "service_ms": 33.60699999999997,
+              "total_ms": 268.3898,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 166.2562,
+              "service_ms": 33.23999999999998,
+              "total_ms": 199.4962,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 247.5852,
+              "service_ms": 31.90010000000001,
+              "total_ms": 279.4853,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 249.1579,
+              "service_ms": 33.86119999999997,
+              "total_ms": 283.0191,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 235.9483,
+              "service_ms": 33.340299999999985,
+              "total_ms": 269.2886,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 132.4167,
+              "service_ms": 33.81560000000002,
+              "total_ms": 166.2323,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 248.0232,
+              "service_ms": 32.81269999999998,
+              "total_ms": 280.8359,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 248.3335,
+              "service_ms": 32.72580000000002,
+              "total_ms": 281.0593,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 235.9994,
+              "service_ms": 33.80729999999997,
+              "total_ms": 269.8067,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 99.6737,
+              "service_ms": 32.732500000000016,
+              "total_ms": 132.4062,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 235.6139,
+              "service_ms": 46.224800000000016,
+              "total_ms": 281.8387,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 247.1497,
+              "service_ms": 33.9966,
+              "total_ms": 281.1463,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 235.1454,
+              "service_ms": 33.58080000000001,
+              "total_ms": 268.7262,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 64.3747,
+              "service_ms": 35.28789999999999,
+              "total_ms": 99.6626,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 233.6203,
+              "service_ms": 34.7278,
+              "total_ms": 268.3481,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 259.3237,
+              "service_ms": 34.024400000000014,
+              "total_ms": 293.3481,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 235.7588,
+              "service_ms": 33.40569999999997,
+              "total_ms": 269.1645,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 31.1579,
+              "service_ms": 33.2089,
+              "total_ms": 64.3668,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 237.4489,
+              "service_ms": 31.454699999999974,
+              "total_ms": 268.9036,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 260.898,
+              "service_ms": 33.157399999999996,
+              "total_ms": 294.0554,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 236.1953,
+              "service_ms": 33.58469999999997,
+              "total_ms": 269.78,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0034,
+              "service_ms": 31.3447,
+              "total_ms": 31.3481,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 235.9547,
+              "service_ms": 34.702999999999975,
+              "total_ms": 270.6577,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 258.9032,
+              "service_ms": 33.44719999999995,
+              "total_ms": 292.3504,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 235.9502,
+              "service_ms": 33.40690000000001,
+              "total_ms": 269.3571,
+              "checksum": 500500
+            }
+          ]
+        },
+        {
+          "elapsed_ms": 1105.9341,
+          "throughput": 28.934816278836145,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 240.255,
+              "service_ms": 45.92669999999998,
+              "total_ms": 286.1817,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 229.2723,
+              "service_ms": 33.14590000000001,
+              "total_ms": 262.4182,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 244.4354,
+              "service_ms": 33.53890000000004,
+              "total_ms": 277.9743,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 245.1736,
+              "service_ms": 33.919400000000024,
+              "total_ms": 279.093,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 202.1651,
+              "service_ms": 38.076899999999995,
+              "total_ms": 240.242,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 242.3822,
+              "service_ms": 32.8168,
+              "total_ms": 275.199,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 245.4806,
+              "service_ms": 32.07300000000001,
+              "total_ms": 277.5536,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 231.6772,
+              "service_ms": 47.06539999999998,
+              "total_ms": 278.7426,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 168.5208,
+              "service_ms": 33.6113,
+              "total_ms": 202.1321,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 248.6962,
+              "service_ms": 31.7782,
+              "total_ms": 280.4744,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 246.4309,
+              "service_ms": 31.872299999999996,
+              "total_ms": 278.3032,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 230.2091,
+              "service_ms": 33.536899999999974,
+              "total_ms": 263.746,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 134.5447,
+              "service_ms": 33.965299999999985,
+              "total_ms": 168.51,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 248.9101,
+              "service_ms": 33.39359999999999,
+              "total_ms": 282.3037,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 245.2171,
+              "service_ms": 32.9915,
+              "total_ms": 278.2086,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 226.5486,
+              "service_ms": 35.53650000000002,
+              "total_ms": 262.0851,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 100.887,
+              "service_ms": 33.648300000000006,
+              "total_ms": 134.5353,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 248.6983,
+              "service_ms": 34.175399999999996,
+              "total_ms": 282.8737,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 245.4094,
+              "service_ms": 33.185900000000004,
+              "total_ms": 278.5953,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 227.6134,
+              "service_ms": 31.94659999999999,
+              "total_ms": 259.56,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 64.9424,
+              "service_ms": 35.934,
+              "total_ms": 100.8764,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 250.8612,
+              "service_ms": 31.48059999999998,
+              "total_ms": 282.3418,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 233.9526,
+              "service_ms": 45.6387,
+              "total_ms": 279.5913,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 227.5946,
+              "service_ms": 33.20169999999996,
+              "total_ms": 260.7963,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 32.5704,
+              "service_ms": 32.3619,
+              "total_ms": 64.9323,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 252.7698,
+              "service_ms": 34.02020000000002,
+              "total_ms": 286.79,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 229.6437,
+              "service_ms": 35.79850000000002,
+              "total_ms": 265.4422,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 241.3049,
+              "service_ms": 31.927100000000024,
+              "total_ms": 273.232,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0037,
+              "service_ms": 32.7838,
+              "total_ms": 32.7875,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 253.6513,
+              "service_ms": 31.477000000000032,
+              "total_ms": 285.1283,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 230.9387,
+              "service_ms": 32.7243,
+              "total_ms": 263.663,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 245.2494,
+              "service_ms": 31.858599999999996,
+              "total_ms": 277.108,
+              "checksum": 500500
+            }
+          ]
+        }
+      ]
+    },
+    "candidate": {
+      "acquire_ms": {
+        "max": 34.4719,
+        "p50": 32.7639,
+        "p95": 34.3412
+      },
+      "completed": 96,
+      "pool_size": 4,
+      "service_ms": {
+        "max": 34.528,
+        "p50": 32.8357,
+        "p95": 34.3247
+      },
+      "throughput": 121.85541626381394,
+      "total_ms": {
+        "max": 68.3385,
+        "p50": 65.6282,
+        "p95": 67.6314
+      },
+      "trials": [
+        {
+          "elapsed_ms": 261.1287,
+          "throughput": 122.54493665384159,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 31.9662,
+              "service_ms": 32.6285,
+              "total_ms": 64.5947,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 32.701,
+              "service_ms": 32.491899999999994,
+              "total_ms": 65.1929,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 32.6183,
+              "service_ms": 34.3937,
+              "total_ms": 67.012,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 31.44,
+              "service_ms": 31.9061,
+              "total_ms": 63.3461,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 31.8604,
+              "service_ms": 32.748900000000006,
+              "total_ms": 64.6093,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 33.1768,
+              "service_ms": 32.415000000000006,
+              "total_ms": 65.5918,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 32.2703,
+              "service_ms": 34.431400000000004,
+              "total_ms": 66.7017,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 31.5066,
+              "service_ms": 31.7509,
+              "total_ms": 63.2575,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 31.8533,
+              "service_ms": 32.9555,
+              "total_ms": 64.8088,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 32.6572,
+              "service_ms": 32.342699999999994,
+              "total_ms": 64.9999,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 32.5972,
+              "service_ms": 34.27889999999999,
+              "total_ms": 66.8761,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 31.6498,
+              "service_ms": 31.8221,
+              "total_ms": 63.4719,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 31.856,
+              "service_ms": 32.836099999999995,
+              "total_ms": 64.6921,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 32.7163,
+              "service_ms": 32.8242,
+              "total_ms": 65.5405,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 32.3223,
+              "service_ms": 33.923100000000005,
+              "total_ms": 66.2454,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 31.5925,
+              "service_ms": 32.0698,
+              "total_ms": 63.6623,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 0.0013,
+              "service_ms": 32.0238,
+              "total_ms": 32.0251,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 32.8933,
+              "service_ms": 33.02909999999999,
+              "total_ms": 65.9224,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 32.4633,
+              "service_ms": 32.2262,
+              "total_ms": 64.6895,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 34.3462,
+              "service_ms": 31.425199999999997,
+              "total_ms": 65.7714,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 0.0016,
+              "service_ms": 32.193,
+              "total_ms": 32.1946,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 32.7809,
+              "service_ms": 32.847300000000004,
+              "total_ms": 65.6282,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 32.7491,
+              "service_ms": 32.1756,
+              "total_ms": 64.9247,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 34.1008,
+              "service_ms": 31.923300000000005,
+              "total_ms": 66.0241,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 0.002,
+              "service_ms": 32.553399999999996,
+              "total_ms": 32.5554,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 32.8483,
+              "service_ms": 32.57149999999999,
+              "total_ms": 65.4198,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 32.4359,
+              "service_ms": 32.57,
+              "total_ms": 65.0059,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 34.2961,
+              "service_ms": 31.553099999999993,
+              "total_ms": 65.8492,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0038,
+              "service_ms": 32.7886,
+              "total_ms": 32.7924,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 32.7932,
+              "service_ms": 32.6553,
+              "total_ms": 65.4485,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 32.5242,
+              "service_ms": 32.736200000000004,
+              "total_ms": 65.2604,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 34.3633,
+              "service_ms": 31.149399999999993,
+              "total_ms": 65.5127,
+              "checksum": 500500
+            }
+          ]
+        },
+        {
+          "elapsed_ms": 266.0028,
+          "throughput": 120.29948556932484,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 30.9602,
+              "service_ms": 32.5677,
+              "total_ms": 63.5279,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 33.8055,
+              "service_ms": 34.3247,
+              "total_ms": 68.1302,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 33.1867,
+              "service_ms": 33.226299999999995,
+              "total_ms": 66.413,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 33.4066,
+              "service_ms": 33.941500000000005,
+              "total_ms": 67.3481,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 30.7851,
+              "service_ms": 32.7284,
+              "total_ms": 63.5135,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 33.8105,
+              "service_ms": 34.528,
+              "total_ms": 68.3385,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 33.1644,
+              "service_ms": 33.2941,
+              "total_ms": 66.4585,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 33.356,
+              "service_ms": 33.7682,
+              "total_ms": 67.1242,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 30.7793,
+              "service_ms": 32.757400000000004,
+              "total_ms": 63.5367,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 33.8615,
+              "service_ms": 34.0658,
+              "total_ms": 67.9273,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 33.2222,
+              "service_ms": 33.1494,
+              "total_ms": 66.3716,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 33.4665,
+              "service_ms": 33.95239999999999,
+              "total_ms": 67.4189,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 30.7816,
+              "service_ms": 32.729600000000005,
+              "total_ms": 63.5112,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 33.7723,
+              "service_ms": 34.48349999999999,
+              "total_ms": 68.2558,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 33.1742,
+              "service_ms": 33.262699999999995,
+              "total_ms": 66.4369,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 33.3828,
+              "service_ms": 33.8451,
+              "total_ms": 67.2279,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 0.0012,
+              "service_ms": 30.8184,
+              "total_ms": 30.8196,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 32.7639,
+              "service_ms": 33.851499999999994,
+              "total_ms": 66.6154,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 34.4719,
+              "service_ms": 33.1595,
+              "total_ms": 67.6314,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 33.2995,
+              "service_ms": 33.35099999999999,
+              "total_ms": 66.6505,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 0.0032,
+              "service_ms": 30.9452,
+              "total_ms": 30.9484,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 32.7687,
+              "service_ms": 33.7446,
+              "total_ms": 66.5133,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 34.1931,
+              "service_ms": 33.2012,
+              "total_ms": 67.3943,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 33.1749,
+              "service_ms": 33.4424,
+              "total_ms": 66.6173,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 0.0017,
+              "service_ms": 31.150100000000002,
+              "total_ms": 31.1518,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 32.7596,
+              "service_ms": 33.776500000000006,
+              "total_ms": 66.5361,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 34.4544,
+              "service_ms": 33.1684,
+              "total_ms": 67.6228,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 33.2689,
+              "service_ms": 33.3776,
+              "total_ms": 66.6465,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0027,
+              "service_ms": 31.5166,
+              "total_ms": 31.5193,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 32.5825,
+              "service_ms": 33.780899999999995,
+              "total_ms": 66.3634,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 34.3412,
+              "service_ms": 33.1794,
+              "total_ms": 67.5206,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 33.2344,
+              "service_ms": 33.3988,
+              "total_ms": 66.6332,
+              "checksum": 500500
+            }
+          ]
+        },
+        {
+          "elapsed_ms": 262.6063,
+          "throughput": 121.85541626381394,
+          "samples": [
+            {
+              "worker": 1,
+              "operation": 1,
+              "acquire_ms": 33.0806,
+              "service_ms": 32.537,
+              "total_ms": 65.6176,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 2,
+              "acquire_ms": 33.8046,
+              "service_ms": 32.724700000000006,
+              "total_ms": 66.5293,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 3,
+              "acquire_ms": 32.7589,
+              "service_ms": 31.215300000000006,
+              "total_ms": 63.9742,
+              "checksum": 500500
+            },
+            {
+              "worker": 1,
+              "operation": 4,
+              "acquire_ms": 33.0443,
+              "service_ms": 32.9343,
+              "total_ms": 65.9786,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 1,
+              "acquire_ms": 0.0049,
+              "service_ms": 33.44,
+              "total_ms": 33.4449,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 2,
+              "acquire_ms": 32.5539,
+              "service_ms": 33.543099999999995,
+              "total_ms": 66.097,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 3,
+              "acquire_ms": 32.7674,
+              "service_ms": 32.911899999999996,
+              "total_ms": 65.6793,
+              "checksum": 500500
+            },
+            {
+              "worker": 2,
+              "operation": 4,
+              "acquire_ms": 31.2544,
+              "service_ms": 33.4106,
+              "total_ms": 64.665,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 1,
+              "acquire_ms": 32.8188,
+              "service_ms": 32.61599999999999,
+              "total_ms": 65.4348,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 2,
+              "acquire_ms": 33.8106,
+              "service_ms": 33.090799999999994,
+              "total_ms": 66.9014,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 3,
+              "acquire_ms": 32.8466,
+              "service_ms": 31.0779,
+              "total_ms": 63.9245,
+              "checksum": 500500
+            },
+            {
+              "worker": 3,
+              "operation": 4,
+              "acquire_ms": 33.0497,
+              "service_ms": 32.8206,
+              "total_ms": 65.8703,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 1,
+              "acquire_ms": 0.0072,
+              "service_ms": 33.4988,
+              "total_ms": 33.506,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 2,
+              "acquire_ms": 32.545,
+              "service_ms": 33.5929,
+              "total_ms": 66.1379,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 3,
+              "acquire_ms": 32.9401,
+              "service_ms": 32.8266,
+              "total_ms": 65.7667,
+              "checksum": 500500
+            },
+            {
+              "worker": 4,
+              "operation": 4,
+              "acquire_ms": 31.2693,
+              "service_ms": 33.03829999999999,
+              "total_ms": 64.3076,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 1,
+              "acquire_ms": 33.0956,
+              "service_ms": 32.5444,
+              "total_ms": 65.64,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 2,
+              "acquire_ms": 33.7742,
+              "service_ms": 32.529,
+              "total_ms": 66.3032,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 3,
+              "acquire_ms": 32.9324,
+              "service_ms": 31.4914,
+              "total_ms": 64.4238,
+              "checksum": 500500
+            },
+            {
+              "worker": 5,
+              "operation": 4,
+              "acquire_ms": 33.1699,
+              "service_ms": 32.5616,
+              "total_ms": 65.7315,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 1,
+              "acquire_ms": 32.9306,
+              "service_ms": 32.473299999999995,
+              "total_ms": 65.4039,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 2,
+              "acquire_ms": 33.8041,
+              "service_ms": 32.9287,
+              "total_ms": 66.7328,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 3,
+              "acquire_ms": 32.8289,
+              "service_ms": 31.1492,
+              "total_ms": 63.9781,
+              "checksum": 500500
+            },
+            {
+              "worker": 6,
+              "operation": 4,
+              "acquire_ms": 33.0748,
+              "service_ms": 32.90359999999999,
+              "total_ms": 65.9784,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 1,
+              "acquire_ms": 0.0022,
+              "service_ms": 32.861399999999996,
+              "total_ms": 32.8636,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 2,
+              "acquire_ms": 32.6422,
+              "service_ms": 34.001099999999994,
+              "total_ms": 66.6433,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 3,
+              "acquire_ms": 32.8929,
+              "service_ms": 32.8357,
+              "total_ms": 65.7286,
+              "checksum": 500500
+            },
+            {
+              "worker": 7,
+              "operation": 4,
+              "acquire_ms": 31.2333,
+              "service_ms": 32.807199999999995,
+              "total_ms": 64.0405,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 1,
+              "acquire_ms": 0.0044,
+              "service_ms": 33.4055,
+              "total_ms": 33.4099,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 2,
+              "acquire_ms": 32.5,
+              "service_ms": 33.9837,
+              "total_ms": 66.4837,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 3,
+              "acquire_ms": 32.747,
+              "service_ms": 32.729699999999994,
+              "total_ms": 65.4767,
+              "checksum": 500500
+            },
+            {
+              "worker": 8,
+              "operation": 4,
+              "acquire_ms": 31.2395,
+              "service_ms": 33.01970000000001,
+              "total_ms": 64.2592,
+              "checksum": 500500
+            }
+          ]
+        }
+      ]
+    },
+    "checksum": 500500,
+    "config": {
+      "scenario": "pool",
+      "workers": 8,
+      "pool_size": 4,
+      "work_ms": 30
+    },
+    "created_at": "2026-12-29T07:37:08.7085731Z",
+    "operations_per_worker": 4,
+    "postgres": "16.2",
+    "rounds": 3,
+    "sql": "SELECT (SELECT sum(i) FROM generate_series(1, 1000) AS g(i))\nFROM pg_sleep($1::double precision / 1000.0)",
+    "verified": true
+  }
+]

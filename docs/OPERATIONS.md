@@ -51,7 +51,7 @@ lab.example.org {
 
 The command above starts SQLite only. For both labs provision a dedicated patched PostgreSQL instance on a private network shared with the app. Use an unprivileged login capped at five connections with only CONNECT and privileges on its own schema. Configure its search path and inject QUERYLAB_DSN through a protected runtime environment file outside the checkout using Docker's --env-file. Permit the app to reach only that database on the private network. Keep port 5432 closed to internet traffic. Use TLS with verified certificates for a remote host.
 
-Begin staging with a separate 512 MiB database limit, 32 MiB shared buffers and 12 connections. Measure cgroup usage and disk growth on Arm before opening access. GET /health reports configuration and aggregate counters. Exercise an actual transaction to check reachability. Review the [concurrency protocol](CONCURRENCY.md) for failure cleanup. After abnormal termination inspect orphaned tables with the lab idle. Keep the edge protected against repeated visits, since the initial page automatically runs a comparison.
+Begin staging with a separate 512 MiB database limit, 32 MiB shared buffers and 12 connections. Measure cgroup usage and disk growth on Arm before opening access. GET /health reports configuration and aggregate counters. Exercise an actual transaction to check reachability. Review the [concurrency protocol](CONCURRENCY.md) for failure cleanup. After abnormal termination inspect orphaned tables with the lab idle. The pool experiment opens at most five sessions. Run CLI investigations only on an otherwise idle lab instance. Browser experiments require explicit submission.
 
 ## Release gates and recovery
 

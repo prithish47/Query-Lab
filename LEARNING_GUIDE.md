@@ -182,3 +182,12 @@ Close the editor. Answer each question aloud, then locate the exact evidence in 
 7. **What breaks when adding a second replica?** Explain the duplicated quota and benchmark slot. Sketch a bounded queue with admission control, job deadlines, crash recovery and isolated workers. Explain when the overhead becomes worthwhile.
 
 Finish with a one-page engineering memo. Include the decision, workload mix, query and index, result equality evidence, raw samples, one plan observation, incremental bytes, estimated break-even and the strongest remaining objection. A reviewer should be able to rerun your settings and understand why different timings could still support the same decision.
+
+## Connection pools and bounded concurrency
+
+Read [pool.go](pool.go) and [the experiment protocol](docs/POOL.md). A client goroutine owns four sample slots. A start channel releases the clients together after each goroutine reaches the barrier. Explain why concurrent writes to separate slice elements are safe here, and why reading those elements before the wait group joins would race. Follow context cancellation from a failed query to clients waiting for a lease. Identify where the lease returns and why the pool closes after the clients exit.
+
+1. Run eight clients with a 30 ms hold and two connections. Estimate the minimum completion time for 32 operations from the connection-seconds they need. Test again with four connections and explain how scheduler and network overhead affect the result.
+2. Export both reports. Find the slowest checkout, then compare that operation's service time with the other samples. Recompute nearest-rank p95 at the sample count in the report. Explain why checkout p95 plus service p95 can differ from total p95.
+3. Run the inventory transaction lab. Compare the blocked UPDATE with a pool checkout. Sketch how tracing or a database activity view would distinguish the two in your own service.
+4. For interview practice, explain why a connection pool needs a maximum, how cancellation avoids leaking leases, why an arrival-rate benchmark can expose overload missed by a closed-loop test, and what metrics would justify changing your production pool size.

@@ -1,6 +1,6 @@
 # QueryLab
 
-A Go database performance testing platform for investigating SQLite query plans and PostgreSQL transaction behavior. Change one decision, inspect what the engine actually did, and replay the evidence.
+A Go database performance testing platform for investigating SQLite query plans, PostgreSQL row locks and connection-pool queueing. Change one decision, inspect what the engine actually did, and replay the evidence.
 
 ## Can two buyers reserve the last unit?
 
@@ -13,6 +13,10 @@ Both buyers read stock 1. The first buyer writes and holds a row lock. The secon
 Compare three index strategies across recent orders, pending work and revenue aggregation. Change tenant share from 10% to 90%. Predict whether a tenant-only index can still pay for itself. Inspect eight alternating pairs, native SQLite VM work, sort and full-scan counters, build cost and insert overhead. Adjust the read/write mix to estimate payback.
 
 ![Measured index comparison](docs/lab.png)
+
+## Where is the request waiting?
+
+The Pools lab holds the database operation and client count fixed while changing how many connections Go can lease. Compare checkout, service and total latency, then replay the report with the CLI. Use the Transaction lab to contrast that with a wait inside PostgreSQL. [Protocol and commands](docs/POOL.md)
 
 ## Run
 
@@ -52,6 +56,7 @@ The fourth command intentionally fails the VM work budget. Live transaction test
 
 | Investigation | What to inspect |
 | --- | --- |
+| [What distinguishes QueryLab](docs/NOVELTY.md) | Reproducible comparisons, verified outcomes and engine evidence |
 | [Go learning guide](LEARNING_GUIDE.md) | Code walkthroughs, exercises and interview questions |
 | [Regression checks](docs/REGRESSION.md) | Three-seed controls and replay across releases |
 | [Transaction internals](docs/CONCURRENCY.md) | Lock evidence, plans and consistency |
