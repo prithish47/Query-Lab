@@ -108,6 +108,9 @@ func local(args []string) (err error) {
 	}
 	// CREATE ROLE cannot bind parameters. rand.Text emits only base32 characters.
 	_, err = db.Exec(setup, "CREATE ROLE experiment LOGIN PASSWORD '"+password+"' CONNECTION LIMIT 5; "+
+		"REVOKE CONNECT, TEMP ON DATABASE postgres FROM PUBLIC; "+
+		"GRANT CONNECT, TEMP ON DATABASE postgres TO experiment; "+
+		"REVOKE ALL ON SCHEMA public FROM PUBLIC; "+
 		"CREATE SCHEMA experiments AUTHORIZATION experiment; "+
 		"ALTER ROLE experiment SET search_path TO experiments")
 	closeInventory(db)
